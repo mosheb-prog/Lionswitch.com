@@ -16,6 +16,8 @@ variables are missing. But the features won't actually work until these are set.
 | `SMTP_HOST`, `SMTP_PORT`, `SMTP_USER`, `SMTP_PASS`, `EMAIL_FROM` | Sending email | Contact form notifications, holiday preferences confirmation + notification emails |
 | `NEWSLETTER_SHEET_WEBHOOK_URL` | Google Apps Script webhook URL | Footer newsletter signups being stored anywhere |
 | `HOLIDAY_DASHBOARD_URL`, `HOLIDAY_INTAKE_SECRET` | The dashboard intake address (`https://<dashboard host>/api/intake/holiday-preferences`) and a shared random secret (set the same secret as `HOLIDAY_INTAKE_SECRET` on the dashboard service) | Website form submissions (holiday requests, call preferences, bill reviews, contact requests) arriving in the dashboard's **Admin → Website forms** inboxes |
+| `ALLOW_INDEXING` | Set to `true` **only** on the production lionswitch.com service. Anywhere else (the Render preview, test copies) leave it unset | Search engines and AI crawlers indexing the site. Without it, robots.txt blocks all crawlers and every page is `noindex, nofollow` |
+| `NEXT_PUBLIC_SITE_URL` | `https://www.lionswitch.com` on production (the default if unset) | Canonical links, sitemap and structured-data URLs |
 | `NEXT_PUBLIC_GA_MEASUREMENT_ID` | Google Analytics | Analytics (only loads after a visitor accepts cookies) |
 
 Full reference with comments: see `.env.example` in the repo root.

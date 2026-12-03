@@ -5,6 +5,10 @@
 export const SITE_URL =
   process.env.NEXT_PUBLIC_SITE_URL ?? "https://www.lionswitch.com";
 
+// Indexing is opt-in: only the production lionswitch.com service sets
+// ALLOW_INDEXING=true. Previews and test copies stay out of search engines.
+export const INDEXING_ALLOWED = process.env.ALLOW_INDEXING === "true";
+
 export const COMPANY = {
   name: "Lion Switch",
   legalName: "Lion Switch",

@@ -1,5 +1,6 @@
 "use client";
 
+import Image from "next/image";
 import Link from "next/link";
 import { KeyboardEvent, useEffect, useRef, useState, useSyncExternalStore } from "react";
 import { CATEGORY_ALIASES, FEATURE_CATEGORIES, FeatureCategory } from "@/components/features/featureData";
@@ -147,6 +148,16 @@ function CategoryPanel({
                 ))}
               </ul>
             </div>
+            {category.image ? (
+              <Image
+                src={category.image.src}
+                alt={category.image.alt}
+                width={category.image.width}
+                height={category.image.height}
+                sizes="(min-width: 640px) 260px, 80vw"
+                className="mx-auto h-auto w-full max-w-[260px] shrink-0 self-center [filter:brightness(1.08)_drop-shadow(0_18px_30px_rgba(0,0,0,0.55))]"
+              />
+            ) : null}
           </div>
         </div>
 
@@ -280,11 +291,11 @@ export function FeatureExplorer() {
       {/* Zero-size anchors: old deep links (/features#devices etc.) scroll here,
           and the hash then picks the matching tab. */}
       {[...FEATURE_CATEGORIES.map((c) => c.id), ...Object.keys(CATEGORY_ALIASES)].map((id) => (
-        <span key={id} id={id} aria-hidden="true" className="absolute top-0 block h-0 w-0 scroll-mt-28" />
+        <span key={id} id={id} aria-hidden="true" className="absolute top-0 block h-0 w-0 scroll-mt-32" />
       ))}
 
       <div className="grid gap-8 lg:grid-cols-[260px_1fr] lg:gap-10">
-        <div className="min-w-0 lg:sticky lg:top-28 lg:self-start">
+        <div className="min-w-0 lg:sticky lg:top-32 lg:self-start">
           <p className="hidden text-xs font-bold uppercase tracking-[0.15em] text-label lg:block">
             Browse by category
           </p>

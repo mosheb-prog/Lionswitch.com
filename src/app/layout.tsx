@@ -6,7 +6,7 @@ import { Footer } from "@/components/layout/Footer";
 import { CookieBanner } from "@/components/layout/CookieBanner";
 import { AnalyticsGate } from "@/components/layout/AnalyticsGate";
 import { JsonLd, localBusinessSchema, organizationSchema, websiteSchema } from "@/lib/schema";
-import { COMPANY, SITE_URL } from "@/lib/constants";
+import { COMPANY, SITE_URL, INDEXING_ALLOWED } from "@/lib/constants";
 
 const poppins = Poppins({
   variable: "--font-poppins",
@@ -36,10 +36,7 @@ export const metadata: Metadata = {
   twitter: {
     card: "summary_large_image",
   },
-  robots: {
-    index: true,
-    follow: true,
-  },
+  robots: INDEXING_ALLOWED ? { index: true, follow: true } : { index: false, follow: false },
 };
 
 export default function RootLayout({ children }: LayoutProps<"/">) {

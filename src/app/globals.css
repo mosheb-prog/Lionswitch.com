@@ -19,7 +19,7 @@
   --color-muted: #5f6673;
   --color-on-dark: #ffffff;
   --color-on-dark-2: #e5e7eb;
-  --color-label: #b86000;
+  --color-label: #9e5000; /* darkened from #b86000 to pass WCAG AA (5.5:1 on white, 5.2:1 on soft) */
 
   --background: var(--color-cream);
   --foreground: var(--color-text);

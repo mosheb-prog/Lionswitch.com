@@ -1,5 +1,5 @@
 import type { Metadata } from "next";
-import { SITE_URL } from "./constants";
+import { INDEXING_ALLOWED, SITE_URL } from "./constants";
 
 export function pageMetadata(opts: {
   title: string;
@@ -13,7 +13,9 @@ export function pageMetadata(opts: {
     title: opts.title,
     description: opts.description,
     alternates: { canonical: url },
-    ...(opts.noindex ? { robots: { index: false, follow: true } } : {}),
+    ...(opts.noindex || !INDEXING_ALLOWED
+      ? { robots: { index: false, follow: INDEXING_ALLOWED } }
+      : {}),
     openGraph: {
       title: opts.title,
       description: opts.description,

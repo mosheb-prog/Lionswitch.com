@@ -5,9 +5,9 @@ import { AboutSummary } from "@/components/home/AboutSummary";
 import { StatsBar } from "@/components/home/StatsBar";
 import { ServicesOverview } from "@/components/home/ServicesOverview";
 import { IndustriesStrip } from "@/components/home/IndustriesStrip";
+import { WorksWithBand } from "@/components/home/WorksWithBand";
 import { WhyLionSwitch } from "@/components/home/WhyLionSwitch";
 import { FutureBand } from "@/components/home/FutureBand";
-import { FeatureHighlights } from "@/components/home/FeatureHighlights";
 import { DashboardMcpTeaser } from "@/components/home/DashboardMcpTeaser";
 import { ReadyToSwitchCta } from "@/components/home/ReadyToSwitchCta";
 import { HomeFaq } from "@/components/home/HomeFaq";
@@ -29,10 +29,11 @@ export default function Home() {
       <IndustriesStrip />
       <WhyLionSwitch />
       <FutureBand />
-      <FeatureHighlights />
+      <WorksWithBand />
       <DashboardMcpTeaser />
       <ReadyToSwitchCta />
       <HomeFaq />
     </>
   );
 }
+

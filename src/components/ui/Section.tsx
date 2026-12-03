@@ -20,7 +20,7 @@ export function Section({
   return (
     <section
       id={id}
-      className={`relative scroll-mt-24 overflow-hidden py-16 sm:py-20 lg:py-24 ${
+      className={`relative scroll-mt-28 overflow-hidden py-16 sm:py-20 lg:py-24 ${
         dark ? "bg-ink text-on-dark" : ""
       } ${className}`}
     >

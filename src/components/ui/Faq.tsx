@@ -1,6 +1,8 @@
 import { JsonLd, faqSchema } from "@/lib/schema";
 
-export type FaqItem = { question: string; answer: string };
+import Link from "next/link";
+
+export type FaqItem = { question: string; answer: string; link?: { label: string; href: string } };
 
 export function Faq({ items }: { items: FaqItem[] }) {
   return (
@@ -17,7 +19,18 @@ export function Faq({ items }: { items: FaqItem[] }) {
               +
             </span>
           </summary>
-          <p className="mt-3 text-base leading-relaxed text-muted">{item.answer}</p>
+          <p className="mt-3 text-base leading-relaxed text-muted">
+            {item.answer}
+            {item.link ? (
+              <>
+                {" "}
+                <Link href={item.link.href} className="font-semibold text-label underline underline-offset-2 hover:text-ink">
+                  {item.link.label}
+                </Link>
+                .
+              </>
+            ) : null}
+          </p>
         </details>
       ))}
     </div>

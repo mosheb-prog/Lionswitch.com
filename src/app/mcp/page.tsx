@@ -5,6 +5,7 @@ import { Button } from "@/components/ui/Button";
 import { Faq } from "@/components/ui/Faq";
 import { Reveal } from "@/components/ui/Reveal";
 import { McpFlow } from "@/components/mcp/McpFlow";
+import { McpPromptDemo } from "@/components/mcp/McpPromptDemo";
 import { JsonLd, breadcrumbSchema } from "@/lib/schema";
 import { SITE_URL } from "@/lib/constants";
 
@@ -81,6 +82,15 @@ export default function McpPage() {
         <div className="hero-in mt-12" style={{ animationDelay: "120ms" }}>
           <McpFlow />
         </div>
+      </Section>
+
+      <Section className="bg-soft">
+        <Reveal>
+          <SectionHeading eyebrow="Try it" title="Ask your calls anything" description="Click a question to see the kind of answer your AI can give once it's connected to your Lion Switch call data." />
+        </Reveal>
+        <Reveal delayMs={60} className="mt-10">
+          <McpPromptDemo />
+        </Reveal>
       </Section>
 
       <Section>

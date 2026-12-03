@@ -38,6 +38,7 @@ export default function SupportPage() {
           <Reveal>
             <div className="surface h-full rounded-2xl border bg-white p-6">
               <h2 className="font-[family-name:var(--font-heading)] text-lg font-bold text-ink">Call us</h2>
+              <p className="mt-1 text-xs font-semibold uppercase tracking-wider text-label">Live support</p>
               <a href={COMPANY.phoneHref} className="mt-3 block font-[family-name:var(--font-heading)] text-2xl font-bold text-label hover:text-ink">
                 {COMPANY.phoneDisplay}
               </a>
@@ -55,7 +56,8 @@ export default function SupportPage() {
           </Reveal>
           <Reveal delayMs={140}>
             <div className="surface h-full rounded-2xl border bg-white p-6">
-              <h2 className="font-[family-name:var(--font-heading)] text-lg font-bold text-ink">Office hours</h2>
+              <h2 className="font-[family-name:var(--font-heading)] text-lg font-bold text-ink">Office &amp; sales hours</h2>
+              <p className="mt-1 text-xs text-muted">Eastern Time. Live support hours are listed under &ldquo;Call us.&rdquo;</p>
               <dl className="mt-3 space-y-1.5 text-sm">
                 {COMPANY.hours.map((h) => (
                   <div key={h.days} className="flex justify-between gap-3">

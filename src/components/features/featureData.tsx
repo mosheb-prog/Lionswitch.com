@@ -72,6 +72,7 @@ export type FeatureCategory = {
   highlights: string[];
   features: Feature[];
   link?: { label: string; href: string };
+  image?: { src: string; alt: string; width: number; height: number };
 };
 
 export const FEATURE_CATEGORIES: FeatureCategory[] = [
@@ -200,6 +201,7 @@ export const FEATURE_CATEGORIES: FeatureCategory[] = [
     tagline: "Desk phones, conference systems and softphones — set up for you.",
     icon: DeskPhoneIcon,
     highlights: ["Zero-touch provisioning"],
+    image: { src: "/yealink-t85w.png", alt: "Yealink T85W color-screen business desk phone", width: 720, height: 421 },
     features: [
       { name: "Zero-touch provisioned desk phones", detail: "Phones arrive configured for your account." },
       { name: "Conference room systems", detail: "Audio for meeting rooms of any size." },
