@@ -1,5 +1,6 @@
 import { Container } from "@/components/ui/Container";
 import { COMPANY } from "@/lib/constants";
+import { SupportLine } from "@/components/ui/SupportLine";
 
 // Plain, factual, quotable sentences so AI answer engines (and humans
 // skimming) can quickly tell who we are, what we do, where we are, and who
@@ -13,10 +14,9 @@ export function AboutSummary() {
           {COMPANY.name} is a family-run cloud communications provider based
           in {COMPANY.addressLocality}, {COMPANY.addressRegion}. Lion Switch
           provides hosted business VoIP, UCaaS, contact center, messaging,
-          and AI-powered call analytics to businesses in all 50 U.S. states
-          and internationally. Lion Switch offers a 99.999% uptime SLA and
-          {" "}
-          {COMPANY.supportLineGeneral}.
+          and AI-powered call analytics to businesses, with personal service
+          from the Lion Switch team. Lion Switch offers a 99.999% uptime SLA and{" "}
+          <SupportLine />.
         </p>
       </Container>
     </div>

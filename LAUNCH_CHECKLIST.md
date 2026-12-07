@@ -4,6 +4,19 @@ This is the rebuilt Lion Switch marketing site (Next.js). Everything below needs
 an answer or an action from the business owner before this goes live at
 `lionswitch.com`.
 
+## 0. At launch only (do not do these on the preview)
+
+1. On the production service set `ALLOW_INDEXING=true`. This removes the
+   `Disallow: /` in robots.txt, the `noindex, nofollow` page meta tag and the
+   `X-Robots-Tag` header.
+2. Set `NEXT_PUBLIC_SITE_URL=https://lionswitch.com` (or leave it unset; that
+   is the default). Canonical links, Open Graph URLs, the sitemap and JSON-LD
+   then all point at `https://lionswitch.com`.
+3. Redirect `www.lionswitch.com` to `https://lionswitch.com` at the host/DNS
+   level so there is only one version of each page.
+4. Fill in every value in `src/lib/pending.ts` (or accept the TODO markers
+   being visible) and search the site for `TODO:` before going live.
+
 ## 1. Environment variables to set in production
 
 None of these are required for the site to build or for visitors to browse it —
@@ -12,7 +25,7 @@ variables are missing. But the features won't actually work until these are set.
 
 | Variable | Used for | Required for |
 |---|---|---|
-| `NEXT_PUBLIC_SITE_URL` | Canonical URLs, sitemap, JSON-LD | Should be `https://www.lionswitch.com` in production |
+| `NEXT_PUBLIC_SITE_URL` | Canonical URLs, Open Graph URLs, sitemap, JSON-LD | Set to `https://lionswitch.com` in production (this is also the default when unset). The preview sets it to the preview URL. |
 | `SMTP_HOST`, `SMTP_PORT`, `SMTP_USER`, `SMTP_PASS`, `EMAIL_FROM` | Sending email | Contact form notifications, holiday preferences confirmation + notification emails |
 | `NEWSLETTER_SHEET_WEBHOOK_URL` | Google Apps Script webhook URL | Footer newsletter signups being stored anywhere |
 | `HOLIDAY_DASHBOARD_URL`, `HOLIDAY_INTAKE_SECRET` | The dashboard intake address (`https://<dashboard host>/api/intake/holiday-preferences`) and a shared random secret (set the same secret as `HOLIDAY_INTAKE_SECRET` on the dashboard service) | Website form submissions (holiday requests, call preferences, bill reviews, contact requests) arriving in the dashboard's **Admin → Website forms** inboxes |

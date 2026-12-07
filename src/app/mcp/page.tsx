@@ -50,7 +50,7 @@ const FAQ_ITEMS = [
   {
     question: "Where can call data be sent?",
     answer:
-      "Today your call data goes to the AI assistant you connect through MCP, read-only. Sending call data and summaries to a CRM, Slack, Google Sheets or webhooks is coming soon.",
+      "Your call data goes only to the AI assistant you connect through MCP, read-only.",
   },
   {
     question: "Can the AI change my phone system?",

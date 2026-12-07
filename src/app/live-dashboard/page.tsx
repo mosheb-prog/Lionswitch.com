@@ -48,12 +48,12 @@ const FAQ_ITEMS = [
   },
   {
     question: "Can I get reports by email?",
-    answer: "Yes. A daily email report goes to whoever you choose, including a weekly-trends section. Weekly and monthly reports are coming soon.",
+    answer: "Yes. A daily email report goes to whoever you choose, including a weekly-trends section.",
   },
   {
     question: "Does it work with AI / MCP?",
     answer:
-      "Yes. Connect any AI assistant that supports MCP and ask it about your calls; the connection is read-only. Sending call data to a CRM, Slack, Google Sheets or webhooks is coming soon.",
+      "Yes. Connect any AI assistant that supports MCP and ask it about your calls; the connection is read-only.",
   },
 ];
 
@@ -135,7 +135,7 @@ export default function LiveDashboardPage() {
           </FeatureCard>
           <FeatureCard icon={<TvIcon />} title="Queues at a glance" delayMs={60}>
             Queues, callers waiting, longest wait, agent status, and answered and
-            abandoned calls. Full-screen TV mode <span className="ml-1 inline-block rounded-full bg-orange/15 px-2 py-0.5 align-middle text-[10px] font-bold uppercase tracking-wider text-label">Coming soon</span>
+            abandoned calls.
           </FeatureCard>
           <FeatureCard icon={<ChartIcon />} title="Advanced reporting" delayMs={120}>
             Filter by date, user, queue, number and direction, compare periods,
@@ -151,11 +151,10 @@ export default function LiveDashboardPage() {
           </FeatureCard>
           <FeatureCard icon={<MailIcon />} title="Daily email report" delayMs={120}>
             A readable daily report, with weekly trends, emailed to whoever you
-            choose. Weekly and monthly reports <span className="ml-1 inline-block rounded-full bg-orange/15 px-2 py-0.5 align-middle text-[10px] font-bold uppercase tracking-wider text-label">Coming soon</span>
+            choose.
           </FeatureCard>
           <FeatureCard icon={<BellIcon />} title="Missed-call alerts" delayMs={0}>
-            Get an email when too many calls are missed in a short time. More alert
-            types and text or Slack alerts <span className="ml-1 inline-block rounded-full bg-orange/15 px-2 py-0.5 align-middle text-[10px] font-bold uppercase tracking-wider text-label">Coming soon</span>
+            Get an email when too many calls are missed in a short time.
           </FeatureCard>
           <FeatureCard icon={<VoicemailIcon />} title="Missed calls & voicemail center" delayMs={60}>
             A call-back list with status, so nothing falls through the cracks.
@@ -165,7 +164,7 @@ export default function LiveDashboardPage() {
           </FeatureCard>
           <FeatureCard icon={<SendIcon />} title="Connect your AI (MCP)" delayMs={0}>
             Connect any AI assistant that supports MCP and ask it about your calls,
-            read-only. Sending data to Slack, a CRM, Google Sheets or Zapier <span className="ml-1 inline-block rounded-full bg-orange/15 px-2 py-0.5 align-middle text-[10px] font-bold uppercase tracking-wider text-label">Coming soon</span>
+            read-only.
           </FeatureCard>
           <FeatureCard icon={<ShieldIcon />} title="Security and access" delayMs={60}>
             Separate logins per company, office manager and extension logins,

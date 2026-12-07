@@ -3,7 +3,7 @@
 // the same wording.
 
 export const SITE_URL =
-  process.env.NEXT_PUBLIC_SITE_URL ?? "https://www.lionswitch.com";
+  process.env.NEXT_PUBLIC_SITE_URL ?? "https://lionswitch.com";
 
 // Indexing is opt-in: only the production lionswitch.com service sets
 // ALLOW_INDEXING=true. Previews and test copies stay out of search engines.
@@ -13,7 +13,7 @@ export const COMPANY = {
   name: "Lion Switch",
   legalName: "Lion Switch",
   description:
-    "Lion Switch is a family-run cloud communications provider based in Brooklyn, New York, offering carrier-class business VoIP, UCaaS, contact center and messaging to businesses in all 50 states and internationally.",
+    "Lion Switch is a cloud communications provider based in Brooklyn, New York, offering carrier-class business VoIP, UCaaS, contact center and messaging.",
   addressLine1: "1318 52nd Street",
   addressLocality: "Brooklyn",
   addressRegion: "NY",
@@ -37,7 +37,7 @@ export const COMPANY = {
   supportLineGeneral: "24/6 live support",
   tagline: "Enterprise Cloud Communications",
   taglineLong:
-    "White-glove service from a family-run Brooklyn team — because your business deserves better than a call center.",
+    "White-glove service from our Brooklyn team — because your business deserves better than a call center.",
   copyright: `© ${new Date().getFullYear() === 2026 ? 2026 : new Date().getFullYear()} Lion Switch. All rights reserved.`,
   calendlyUrl: "https://calendly.com/mosheb-lionswitch/lion-switch-demo",
   connectUcUrl: "https://www.connectuc.io",
@@ -183,6 +183,7 @@ export const FOOTER_SOLUTIONS_LINKS: NavLink[] = [
 
 export const FOOTER_COMPANY_LINKS: NavLink[] = [
   { label: "Why Lion Switch", href: "/why-lion-switch" },
+  { label: "Pricing", href: "/pricing" },
   { label: "How Switching Works", href: "/switching" },
   { label: "Free Bill Review", href: "/bill-review" },
   { label: "Contact Us", href: "/contact" },
@@ -198,4 +199,5 @@ export const FOOTER_INDUSTRY_LINKS: NavLink[] = [
   { label: "Skilled Nursing & LTC", href: "/industries/skilled-nursing" },
   { label: "Law Firms", href: "/industries/law" },
   { label: "Real Estate", href: "/industries/real-estate" },
+  { label: "HIPAA for Healthcare", href: "/hipaa" },
 ];

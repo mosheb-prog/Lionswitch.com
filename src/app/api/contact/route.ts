@@ -13,6 +13,7 @@ const schema = z.object({
   company: z.string().trim().min(1).max(200),
   interest: z.string().trim().min(1).max(100),
   phoneCount: z.string().trim().max(40).optional().default(""),
+  industry: z.string().trim().max(60).optional().default(""),
   currentProvider: z.string().trim().max(120).optional().default(""),
   message: z.string().trim().min(1).max(500),
   smsConsent: z.union([z.boolean(), z.string()]).optional().default(false),
@@ -47,7 +48,7 @@ export async function POST(req: NextRequest) {
     return NextResponse.json({ ok: true });
   }
 
-  const { firstName, lastName, email, phone, company, interest, phoneCount, currentProvider, message, smsConsent } =
+  const { firstName, lastName, email, phone, company, interest, industry, phoneCount, currentProvider, message, smsConsent } =
     parsed.data;
 
   const dashboard = await sendToDashboard("contact", {
@@ -56,6 +57,7 @@ export async function POST(req: NextRequest) {
     company,
     phone,
     fields: [
+      { label: "Industry", value: industry },
       { label: "Interested in", value: interest },
       { label: "Number of phones", value: phoneCount },
       { label: "Current provider", value: currentProvider },
@@ -67,6 +69,7 @@ export async function POST(req: NextRequest) {
       `Email: ${email}`,
       `Phone: ${phone || "(not provided)"}`,
       `Company: ${company}`,
+      `Industry: ${industry || "(not provided)"}`,
       `Interested in: ${interest}`,
       `Number of phones: ${phoneCount || "(not provided)"}`,
       `Current provider: ${currentProvider || "(not provided)"}`,
@@ -85,6 +88,7 @@ export async function POST(req: NextRequest) {
       `Email: ${email}`,
       `Phone: ${phone || "(not provided)"}`,
       `Company: ${company}`,
+      `Industry: ${industry || "(not provided)"}`,
       `Interested in: ${interest}`,
       `Number of phones: ${phoneCount || "(not provided)"}`,
       `Current provider: ${currentProvider || "(not provided)"}`,

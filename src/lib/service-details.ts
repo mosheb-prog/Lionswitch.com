@@ -126,8 +126,9 @@ const EXTRA: Record<string, Extra> = {
       { title: "Text from your business number", body: "Customers text the number they already know, not an employee's cell phone." },
       { title: "Handle texts as a team", body: "Shared inboxes let several people work the same conversations." },
       { title: "Fax without a fax machine", body: "Send and receive faxes digitally." },
+      { title: "Reminders that cut no-shows", body: "Send appointment reminders by text from your business number." },
     ],
-    features: ["Business SMS and MMS", "Shared team inboxes", "Virtual fax", "Compliant message archiving", "Texting in the ConnectUC app"],
+    features: ["Business SMS and MMS", "Appointment reminder texts", "Shared team inboxes", "Virtual fax", "Compliant message archiving", "Texting in the ConnectUC app"],
     faq: [
       { question: "Can we text from our main business number?", answer: "Yes. Business SMS and MMS let your team text from your business number." },
       { question: "Do we still need a fax machine?", answer: "No. Virtual fax lets you send and receive faxes without one." },

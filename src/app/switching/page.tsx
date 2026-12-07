@@ -20,7 +20,7 @@ const STEPS = [
   { title: "Plan your setup", body: "We map out your auto attendant, call routing, queues, voicemail and devices, and agree on a go-live plan with you." },
   { title: "Set up phones and apps", body: "Desk phones arrive configured for your account (zero-touch provisioning), and your team gets the ConnectUC app for computers and cell phones." },
   { title: "Port your numbers", body: "We move your existing numbers from your current provider to Lion Switch, so callers keep using the numbers they know." },
-  { title: "Go live and get trained", body: "Your implementation specialist walks your team through the new system and stays with you through go-live." },
+  { title: "Go live and get trained", body: "The Lion Switch team walks your team through the new system and stays with you through go-live." },
 ];
 
 const PORT_NEEDS = [

@@ -5,24 +5,27 @@ import { Button } from "@/components/ui/Button";
 import { Reveal } from "@/components/ui/Reveal";
 import { SignalNetwork } from "@/components/ui/SignalNetwork";
 import { StatsBar } from "@/components/home/StatsBar";
+import Image from "next/image";
+import { Todo } from "@/components/ui/Todo";
+import { TEAM_PHOTO } from "@/lib/pending";
 import { JsonLd, breadcrumbSchema } from "@/lib/schema";
 import { COMPANY, SITE_URL } from "@/lib/constants";
 
 export const metadata: Metadata = pageMetadata({
   title: "Why Lion Switch",
   description:
-    "The best service you'll ever get from a phone company: a family-run Brooklyn team, carrier-class infrastructure, white-glove setup and flexible terms.",
+    "The best service you'll ever get from a phone company: personal service from our Brooklyn team, carrier-class infrastructure, white-glove setup and flexible terms.",
   path: "/why-lion-switch",
 });
 
 const SERVICE = [
   {
     title: "A real team that knows you",
-    body: "You work with a family-run Brooklyn team and a dedicated account team, not a call center reading a script or a ticket number in a queue.",
+    body: "You get personal service from the Lion Switch team, not a call center reading a script or a ticket number in a queue.",
   },
   {
     title: "We set everything up for you",
-    body: "A dedicated implementation specialist handles migration, training and go-live. Desk phones arrive configured for your account.",
+    body: "The Lion Switch team handles migration, training and go-live. Desk phones arrive configured for your account.",
   },
   {
     title: "Your numbers, moved for you",
@@ -43,36 +46,14 @@ const SERVICE = [
 ];
 
 const COMPARE: [string, string, string][] = [
-  ["Who you talk to", "A family-run Brooklyn team and a dedicated account team", "A call center or a ticket queue"],
-  ["Getting set up", "Done for you by a dedicated implementation specialist", "Mostly do-it-yourself"],
+  ["Who you talk to", "Personal service from the Lion Switch team", "A call center or a ticket queue"],
+  ["Getting set up", "Done for you by the Lion Switch team", "Mostly do-it-yourself"],
   ["Keeping your numbers", "We handle the port with your old provider", "Often left to you to chase"],
   ["Holiday greetings", "Send your dates or upload your schedule; we set it up", "Log in and configure it yourself"],
   ["Seeing your calls", "A live dashboard built for business owners", "A portal built for technicians"],
   ["AI", "Optional AI after every call, plus connect your own AI", "Another vendor to add on"],
 ];
 
-const POINTS = [
-  {
-    title: "Family-run, not a call center",
-    body: "Lion Switch is family-run out of Brooklyn. You get a dedicated account team, not a ticket queue — because your business deserves better than a call center.",
-  },
-  {
-    title: "99.999% uptime SLA",
-    body: "Backed by dedicated account teams and onboarding included.",
-  },
-  {
-    title: "Carrier-class infrastructure",
-    body: "The same enterprise-grade network used by Fortune 500 companies.",
-  },
-  {
-    title: "White-glove onboarding",
-    body: "A dedicated implementation specialist handles migration, training and go-live.",
-  },
-  {
-    title: "Local presence, global reach",
-    body: "Rooted in Brooklyn, serving businesses in all 50 states and internationally.",
-  },
-];
 
 export default function WhyLionSwitchPage() {
   return (
@@ -95,7 +76,7 @@ export default function WhyLionSwitchPage() {
             The best service you&apos;ll ever get from a <span className="sig-sheen">phone company.</span>
           </h1>
           <p className="hero-in mx-auto mt-6 max-w-2xl text-lg text-on-dark-2" style={{ animationDelay: "160ms" }}>
-            White-glove service from a family-run Brooklyn team, on carrier-class infrastructure. Because your business
+            White-glove service from our Brooklyn team, on carrier-class infrastructure. Because your business
             deserves better than a call center.
           </p>
           <div className="hero-in mt-8 flex flex-wrap items-center justify-center gap-3" style={{ animationDelay: "240ms" }}>
@@ -121,12 +102,27 @@ export default function WhyLionSwitchPage() {
             they wished they could call.
           </p>
           <p>
-            Today, {COMPANY.name} serves businesses in all 50 states and
-            internationally, but the approach hasn&apos;t changed: real people,
-            a dedicated account team, and white-glove service with flexible
-            terms and transparent pricing — not sales scripts and long hold
-            times.
+            Today the approach hasn&apos;t changed: real people, personal
+            service from the Lion Switch team, and white-glove service with
+            flexible terms and transparent pricing — not sales scripts and long
+            hold times.
           </p>
+        </Reveal>
+        <Reveal delayMs={80} className="mx-auto mt-10 max-w-4xl">
+          {TEAM_PHOTO ? (
+            <Image
+              src={TEAM_PHOTO.src}
+              alt={TEAM_PHOTO.alt}
+              width={TEAM_PHOTO.width}
+              height={TEAM_PHOTO.height}
+              sizes="(min-width: 1024px) 896px, 100vw"
+              className="h-auto w-full rounded-3xl shadow-[0_30px_70px_-30px_rgba(19,24,32,0.5)]"
+            />
+          ) : (
+            <div className="grid aspect-[16/7] place-items-center rounded-3xl border-2 border-dashed border-soft-border bg-soft p-6 text-center">
+              <Todo>a real photo of the Lion Switch team or Brooklyn office</Todo>
+            </div>
+          )}
         </Reveal>
       </Section>
 
@@ -176,22 +172,6 @@ export default function WhyLionSwitchPage() {
             ))}
           </div>
         </Reveal>
-      </Section>
-
-      <Section className="bg-soft">
-        <Reveal>
-          <SectionHeading eyebrow="Why Choose Lion Switch" title="What makes us different" />
-        </Reveal>
-        <div className="mx-auto mt-12 grid max-w-6xl grid-cols-1 gap-5 sm:grid-cols-2 lg:grid-cols-3">
-          {POINTS.map((point, i) => (
-            <Reveal key={point.title} delayMs={(i % 3) * 80}>
-              <div className="hover-lift h-full rounded-2xl border border-line bg-white p-6">
-                <h3 className="font-[family-name:var(--font-heading)] text-lg font-bold text-ink">{point.title}</h3>
-                <p className="mt-2 text-sm leading-relaxed text-muted">{point.body}</p>
-              </div>
-            </Reveal>
-          ))}
-        </div>
       </Section>
 
       <Section dark glow className="text-center">

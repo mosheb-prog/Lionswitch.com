@@ -4,25 +4,25 @@ import { Button } from "@/components/ui/Button";
 import { SignalBeacon, SignalNetwork } from "@/components/ui/SignalNetwork";
 import { ChartIcon, SparkleIcon, SendIcon } from "@/components/live-dashboard/icons";
 
-// Slogan band: "Team up with the future." Lion Switch phones working alongside AI.
-// Claims stay within what the platform does: transcription and summaries after
-// the call ends, and read-only call data for any AI that supports MCP.
+// The homepage's one AI section: "Ask AI about your calls." MCP is mentioned
+// only as a secondary detail. Claims stay within what the platform does:
+// transcription and summaries after the call ends, read-only AI access.
 
 const POINTS = [
   {
     icon: SparkleIcon,
+    title: "Ask in plain English",
+    body: "Ask AI about your calls right in your Lion Switch dashboard: who needs a callback, what a caller wanted, how busy the day was.",
+  },
+  {
+    icon: ChartIcon,
     title: "Every call, understood",
     body: "Calls are transcribed and summarized after they end, so nothing gets lost.",
   },
   {
-    icon: ChartIcon,
-    title: "Know who needs you",
-    body: "Your dashboard flags missed calls and follow-ups before a customer has to call twice.",
-  },
-  {
     icon: SendIcon,
-    title: "Bring your own AI",
-    body: "Connect any AI assistant that supports MCP and ask it about your calls. Read-only.",
+    title: "Spot upset callers",
+    body: "Sentiment analysis after each call helps you follow up with the people who need it most.",
   },
 ];
 
@@ -35,12 +35,11 @@ export function FutureBand() {
           <SignalBeacon className="mx-auto mb-10 mt-6" />
           <p className="text-xs font-bold uppercase tracking-[0.2em] text-orange-3">The future is calling</p>
           <h2 className="mt-3 font-[family-name:var(--font-heading)] text-4xl font-bold leading-tight sm:text-5xl lg:text-6xl">
-            Team up with the{" "}
-            <span className="sig-sheen">future.</span>
+            Ask AI about your <span className="sig-sheen">calls.</span>
           </h2>
           <p className="mx-auto mt-5 max-w-2xl text-lg text-on-dark-2">
-            Lion Switch puts AI in your corner. Your phone system and AI, working side by side, so every call turns
-            into something you can find, follow up on and act on.
+            Lion Switch puts AI in your corner. Every call turns into something you can search, summarize and act on,
+            just by asking.
           </p>
         </Reveal>
         <div className="mx-auto mt-14 grid max-w-5xl gap-5 md:grid-cols-3">
@@ -64,11 +63,15 @@ export function FutureBand() {
             Answer the call: book a demo
           </Button>
           <Button href="/mcp" variant="ghostOnDark">
-            See how AI connects
+            See it in action
           </Button>
         </Reveal>
-        <p className="mt-6 text-center text-xs text-on-dark-2/70">
-          Transcription and the AI connection are optional add-ons.
+        <p className="mx-auto mt-8 max-w-2xl text-center text-sm text-on-dark-2">
+          Already use an AI assistant? You can also connect it to your call data through MCP (Model Context Protocol),
+          read-only.
+        </p>
+        <p className="mt-3 text-center text-xs text-on-dark-2/70">
+          Transcription and AI features are optional add-ons.
         </p>
       </Container>
     </section>

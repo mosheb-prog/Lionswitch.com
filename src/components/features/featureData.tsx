@@ -121,6 +121,7 @@ export const FEATURE_CATEGORIES: FeatureCategory[] = [
     highlights: ["SMS & MMS", "Virtual fax", "Shared inboxes"],
     features: [
       { name: "Business SMS & MMS", detail: "Send texts and pictures from your business number." },
+      { name: "Appointment reminders", detail: "Text reminders from your business number before each appointment." },
       { name: "Virtual fax", detail: "Send and receive faxes without a fax machine." },
       { name: "Shared inboxes", detail: "Let your team handle customer texts together." },
       { name: "Compliant message archiving", detail: "Keep a record of business messages." },

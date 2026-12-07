@@ -4,6 +4,8 @@ import { HeroJourney } from "@/components/home/HeroJourney";
 import { PhoneShowcase } from "@/components/home/PhoneShowcase";
 import { SignalNetwork } from "@/components/ui/SignalNetwork";
 import { COMPANY } from "@/lib/constants";
+import { FOUNDED_YEAR } from "@/lib/pending";
+import { Todo } from "@/components/ui/Todo";
 
 export function Hero() {
   return (
@@ -13,7 +15,7 @@ export function Hero() {
         <div className="grid items-center gap-12 lg:grid-cols-[1.15fr_1fr] lg:gap-12">
           <div className="text-center lg:text-left">
             <p className="hero-in text-xs font-bold uppercase tracking-[0.2em] text-orange-3">
-              Brooklyn, NY &middot; Family-Run Since Day One
+              Brooklyn, NY &middot; Family-Run Since {FOUNDED_YEAR ?? <Todo>founding year</Todo>}
             </p>
             <h1 className="hero-in mx-auto mt-4 max-w-2xl lg:mx-0" style={{ animationDelay: "80ms" }}>
               <span className="block font-[family-name:var(--font-heading)] text-base font-semibold text-on-dark-2 sm:text-lg">
@@ -29,7 +31,7 @@ export function Hero() {
               style={{ animationDelay: "160ms" }}
             >
               Join forces with the future. Carrier-class business VoIP, UCaaS, contact center and messaging, now
-              teamed up with AI, delivered with white-glove service from a family-run Brooklyn team.
+              teamed up with AI, delivered with white-glove service from our Brooklyn team.
             </p>
             <div
               className="hero-in mt-8 flex flex-wrap items-center justify-center gap-4 lg:justify-start lg:gap-3"

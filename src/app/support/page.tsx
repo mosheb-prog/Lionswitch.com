@@ -5,6 +5,7 @@ import { Section, SectionHeading } from "@/components/ui/Section";
 import { Reveal } from "@/components/ui/Reveal";
 import { JsonLd, breadcrumbSchema } from "@/lib/schema";
 import { COMPANY, LOGIN_SUPPORT_LINKS, SITE_URL } from "@/lib/constants";
+import { SupportLine } from "@/components/ui/SupportLine";
 
 export const metadata: Metadata = pageMetadata({
   title: "Support",
@@ -30,7 +31,7 @@ export default function SupportPage() {
     <>
       <JsonLd data={breadcrumbSchema([{ name: "Home", url: SITE_URL }, { name: "Support", url: `${SITE_URL}/support` }])} />
       <Section className="pb-0">
-        <SectionHeading as="h1" eyebrow="Support" title="We're here to help" description={`${COMPANY.supportLineGeneral} from a family-run Brooklyn team.`} />
+        <SectionHeading as="h1" eyebrow="Support" title="We're here to help" description={`${COMPANY.supportLineGeneral} for customers, from our Brooklyn team.`} />
       </Section>
 
       <Section>
@@ -42,7 +43,7 @@ export default function SupportPage() {
               <a href={COMPANY.phoneHref} className="mt-3 block font-[family-name:var(--font-heading)] text-2xl font-bold text-label hover:text-ink">
                 {COMPANY.phoneDisplay}
               </a>
-              <p className="mt-2 text-sm text-muted">{COMPANY.supportLineGeneral}.</p>
+              <p className="mt-2 text-sm text-muted"><SupportLine /></p>
             </div>
           </Reveal>
           <Reveal delayMs={70}>

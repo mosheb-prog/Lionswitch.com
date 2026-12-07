@@ -7,6 +7,7 @@ import { MapEmbed } from "@/components/contact/MapEmbed";
 import { CalendlyEmbed } from "@/components/contact/CalendlyEmbed";
 import { JsonLd, breadcrumbSchema } from "@/lib/schema";
 import { COMPANY, SITE_URL } from "@/lib/constants";
+import { SupportLine } from "@/components/ui/SupportLine";
 
 export const metadata: Metadata = pageMetadata({
   title: "Contact Us",
@@ -30,7 +31,7 @@ export default function ContactPage() {
           as="h1"
           eyebrow="Contact"
           title="We'd love to hear from you"
-          description="Demos, pricing questions, or a review of your current setup — we respond within one business day. Emergency support is available for active customers."
+          description="Demos, pricing questions, or a review of your current setup — we respond within one business day. Existing customers can reach 24/6 live support by phone."
         />
       </Section>
 
@@ -72,7 +73,7 @@ export default function ContactPage() {
                   <dd>{COMPANY.fullAddress}</dd>
                 </div>
                 <div>
-                  <dt className="font-semibold text-ink">Hours</dt>
+                  <dt className="font-semibold text-ink">Office &amp; sales hours (Eastern)</dt>
                   <dd>
                     <ul>
                       {COMPANY.hours.map((h) => (
@@ -81,6 +82,12 @@ export default function ContactPage() {
                         </li>
                       ))}
                     </ul>
+                  </dd>
+                </div>
+                <div>
+                  <dt className="font-semibold text-ink">Live support for customers</dt>
+                  <dd>
+                    <SupportLine />
                   </dd>
                 </div>
               </dl>

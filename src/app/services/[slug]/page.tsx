@@ -1,14 +1,10 @@
 import type { Metadata } from "next";
-import { Suspense } from "react";
 import { notFound } from "next/navigation";
 import { pageMetadata } from "@/lib/metadata";
-import { Section } from "@/components/ui/Section";
 import { DetailPage } from "@/components/detail/DetailPage";
 import { getServiceDetail } from "@/lib/service-details";
 import { JsonLd, breadcrumbSchema, serviceSchema } from "@/lib/schema";
 import { SERVICES, SITE_URL } from "@/lib/constants";
-
-type Params = PageProps<"/services/[slug]">["params"];
 
 export function generateStaticParams() {
   return SERVICES.map((service) => ({ slug: service.slug }));
@@ -31,7 +27,7 @@ export async function generateMetadata({
   });
 }
 
-async function ServiceDetailContent({ params }: { params: Params }) {
+export default async function ServiceDetailPage({ params }: PageProps<"/services/[slug]">) {
   const { slug } = await params;
   const service = getService(slug);
   const detail = getServiceDetail(slug);
@@ -56,19 +52,5 @@ async function ServiceDetailContent({ params }: { params: Params }) {
 
       <DetailPage content={detail} />
     </>
-  );
-}
-
-export default function ServiceDetailPage({ params }: PageProps<"/services/[slug]">) {
-  return (
-    <Suspense
-      fallback={
-        <Section className="pb-0">
-          <p className="text-center text-muted">Loading…</p>
-        </Section>
-      }
-    >
-      <ServiceDetailContent params={params} />
-    </Suspense>
   );
 }

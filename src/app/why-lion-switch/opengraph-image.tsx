@@ -7,6 +7,6 @@ export const alt = "Why Lion Switch";
 export default function Image() {
   return createOgImage(
     "Why Lion Switch",
-    "Family-run in Brooklyn. White-glove service, carrier-class infrastructure.",
+    "Based in Brooklyn. White-glove service, carrier-class infrastructure.",
   );
 }

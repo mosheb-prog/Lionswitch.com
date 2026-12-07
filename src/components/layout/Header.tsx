@@ -26,6 +26,7 @@ const SOLUTIONS_MORE: MenuLink[] = [
 ];
 const INDUSTRY_LINKS: MenuLink[] = [
   ...INDUSTRIES.map((i) => ({ label: i.name, href: `/industries/${i.slug}` })),
+  { label: "HIPAA for healthcare", href: "/hipaa" },
   { label: "All industries", href: "/industries" },
 ];
 const SUPPORT_LINKS: MenuLink[] = [
@@ -34,6 +35,7 @@ const SUPPORT_LINKS: MenuLink[] = [
 ];
 const SIMPLE = [
   { label: "Live Dashboard", href: "/live-dashboard" },
+  { label: "Pricing", href: "/pricing" },
   { label: "Why Lion Switch", href: "/why-lion-switch" },
   { label: "Contact", href: "/contact" },
 ];
@@ -160,7 +162,7 @@ export function Header() {
       {/* Utility strip (desktop) */}
       <div className="hidden bg-ink text-on-dark lg:block">
         <Container className="flex h-9 items-center justify-between gap-4 text-xs">
-          <span className="text-on-dark-2">Brooklyn, NY &middot; Family-run, white-glove service</span>
+          <span className="text-on-dark-2">Brooklyn, NY &middot; White-glove service</span>
           <div className="flex items-center gap-5">
             <a href={COMPANY.phoneHref} className="font-semibold text-on-dark hover:text-orange-3">
               {COMPANY.phoneDisplay}

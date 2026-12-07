@@ -12,6 +12,8 @@ export default function sitemap(): MetadataRoute.Sitemap {
     { url: `${SITE_URL}/live-dashboard`, changeFrequency: "monthly", priority: 0.8 },
     { url: `${SITE_URL}/contact`, changeFrequency: "monthly", priority: 0.8 },
     { url: `${SITE_URL}/industries`, changeFrequency: "monthly", priority: 0.8 },
+    { url: `${SITE_URL}/hipaa`, changeFrequency: "monthly", priority: 0.8 },
+    { url: `${SITE_URL}/pricing`, changeFrequency: "monthly", priority: 0.8 },
     { url: `${SITE_URL}/switching`, changeFrequency: "monthly", priority: 0.7 },
     { url: `${SITE_URL}/bill-review`, changeFrequency: "monthly", priority: 0.7 },
     { url: `${SITE_URL}/support`, changeFrequency: "monthly", priority: 0.6 },

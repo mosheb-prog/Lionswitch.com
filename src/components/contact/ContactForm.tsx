@@ -6,6 +6,7 @@ import { FormEvent, useState } from "react";
 const INTERESTS = [
   "Voice / Business Phone",
   "Messaging (SMS/MMS)",
+  "Appointment Reminders",
   "Video & Meetings",
   "Contact Center",
   "AI & Analytics",
@@ -14,6 +15,8 @@ const INTERESTS = [
   "Full Platform Demo",
   "Other / Not Sure Yet",
 ];
+
+const INDUSTRIES = ["Medical", "Dental", "Skilled Nursing/LTC", "Law", "Real Estate/Property Management", "Other"];
 
 const PHONE_COUNTS = ["1–5", "6–10", "11–25", "26–50", "51–100", "More than 100", "Not sure yet"];
 
@@ -122,6 +125,20 @@ export function ContactForm() {
           Company Name*
         </label>
         <input id="company" name="company" required className={inputClasses} />
+      </div>
+
+      <div>
+        <label htmlFor="industry" className={labelClasses}>
+          Industry <span className="font-normal text-muted">(optional)</span>
+        </label>
+        <select id="industry" name="industry" className={inputClasses} defaultValue="">
+          <option value="">Select…</option>
+          {INDUSTRIES.map((x) => (
+            <option key={x} value={x}>
+              {x}
+            </option>
+          ))}
+        </select>
       </div>
 
       <div>
