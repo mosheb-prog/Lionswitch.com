@@ -4,29 +4,28 @@ import { pageMetadata } from "@/lib/metadata";
 import { Section, SectionHeading } from "@/components/ui/Section";
 import { Button } from "@/components/ui/Button";
 import { Reveal } from "@/components/ui/Reveal";
-import { Todo } from "@/components/ui/Todo";
-import { SupportLine } from "@/components/ui/SupportLine";
 import { JsonLd, breadcrumbSchema } from "@/lib/schema";
 import { COMPANY, SITE_URL } from "@/lib/constants";
-import { STARTING_PRICE } from "@/lib/pending";
 
 export const metadata: Metadata = pageMetadata({
   title: "Pricing",
   description:
-    "Lion Switch pricing: per-user plans for cloud phone service, optional add-ons, and a custom quote built around your business. Start with a free bill review.",
+    "Lion Switch pricing: what every plan includes, optional add-ons, and a custom quote built around your business. Start with a free bill review.",
   path: "/pricing",
 });
 
-const INCLUDED: { label: string; support?: boolean }[] = [
+const INCLUDED: { label: string }[] = [
   { label: "Cloud phone service from your business numbers" },
   { label: "Number porting: keep the numbers you have" },
   { label: "Auto attendant and call routing" },
   { label: "Voicemail" },
   { label: "The ConnectUC app on desktop and mobile" },
   { label: "E911 management for each device and location" },
-  { label: "Setup, migration and training by the Lion Switch team" },
-  { label: "Live support", support: true },
-  { label: "99.999% uptime SLA" },
+  { label: "Custom call flow design, at no extra charge" },
+  { label: "Hands-on setup and training. We do on-site training." },
+  { label: "Check-ins at 7, 30 and 90 days" },
+  { label: "24/6 live support" },
+  { label: "99.999% uptime SLA, financially backed" },
 ];
 
 const ADDONS = [
@@ -66,13 +65,12 @@ export default function PricingPage() {
     <>
       <JsonLd data={breadcrumbSchema([{ name: "Home", url: SITE_URL }, { name: "Pricing", url: `${SITE_URL}/pricing` }])} />
 
-      <section className="relative overflow-hidden bg-ink text-on-dark">
+      <section className="hero-edge relative overflow-hidden bg-ink text-on-dark">
         <div aria-hidden="true" className="ambient-glow tech-grid pointer-events-none absolute inset-0" />
         <div className="relative mx-auto w-full max-w-7xl px-4 py-16 text-center sm:px-6 sm:py-20 lg:px-8">
-          <p className="hero-in text-xs font-bold uppercase tracking-[0.2em] text-orange-3">Pricing</p>
-          <h1 className="hero-in mx-auto mt-3 max-w-3xl font-[family-name:var(--font-heading)] text-4xl font-bold leading-tight sm:text-5xl" style={{ animationDelay: "60ms" }}>
-            Plans starting at{" "}
-            {STARTING_PRICE ? <span className="text-orange-3">{STARTING_PRICE}</span> : <Todo>$X per user/month</Todo>}
+          <p className="hero-in eyebrow">Pricing</p>
+          <h1 className="hero-in display mx-auto mt-5 max-w-4xl text-5xl sm:text-6xl lg:text-7xl" style={{ animationDelay: "60ms" }}>
+            Pricing built around <span className="sig-sheen">your business.</span>
           </h1>
           <p className="hero-in mx-auto mt-5 max-w-2xl text-lg text-on-dark-2" style={{ animationDelay: "120ms" }}>
             Every business is set up a little differently, so we build your quote around the users, numbers and
@@ -87,20 +85,17 @@ export default function PricingPage() {
 
       <Section>
         <Reveal>
-          <SectionHeading eyebrow="Every plan" title="What's included in every plan" />
+          <SectionHeading eyebrow="Every plan" title="What every plan includes" />
         </Reveal>
         <Reveal delayMs={60} className="mx-auto mt-10 max-w-4xl">
-          <ul className="surface grid gap-x-8 gap-y-4 rounded-3xl border bg-white p-6 sm:grid-cols-2 sm:p-8">
+          <ul className="surface card-warm grid gap-x-8 gap-y-4 rounded-[2rem] border p-7 sm:grid-cols-2 sm:p-10">
             {INCLUDED.map((item) => (
               <li key={item.label} className="flex gap-3 text-ink">
                 <Check />
-                <span>{item.support ? <SupportLine /> : item.label}</span>
+                <span>{item.label}</span>
               </li>
             ))}
           </ul>
-          <div className="mt-4">
-            <Todo block>confirm that every item in this list is included in every plan</Todo>
-          </div>
         </Reveal>
       </Section>
 
@@ -112,10 +107,10 @@ export default function PricingPage() {
             description="Optional add-ons are quoted with your plan."
           />
         </Reveal>
-        <div className="mx-auto mt-10 grid max-w-5xl grid-cols-1 gap-5 sm:grid-cols-2 lg:grid-cols-4">
+        <div className="mx-auto mt-12 grid max-w-5xl grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-3">
           {ADDONS.map((a, i) => (
-            <Reveal key={a.title} delayMs={i * 60}>
-              <Link href={a.href} className="hover-lift group flex h-full flex-col rounded-2xl border border-line bg-white p-6">
+            <Reveal key={a.title} delayMs={i * 60} className={i === 0 || i === 3 ? "lg:col-span-2" : ""}>
+              <Link href={a.href} className="hover-lift group flex h-full flex-col rounded-[2rem] border border-line bg-white p-7">
                 <h3 className="font-[family-name:var(--font-heading)] text-lg font-bold text-ink">{a.title}</h3>
                 <p className="mt-2 flex-1 text-sm text-muted">{a.body}</p>
                 <span className="mt-4 text-sm font-semibold text-label group-hover:text-ink">Learn more →</span>
@@ -128,9 +123,9 @@ export default function PricingPage() {
       <Section>
         <Reveal>
           <div className="mx-auto grid max-w-5xl gap-5 md:grid-cols-2">
-            <div className="surface rounded-3xl border bg-white p-8">
-              <p className="text-xs font-bold uppercase tracking-[0.15em] text-label">Custom quote</p>
-              <h2 className="mt-2 font-[family-name:var(--font-heading)] text-2xl font-bold text-ink">Get a quote built for you</h2>
+            <div className="hover-lift rounded-[2rem] border bg-white p-8 sm:p-10">
+              <p className="eyebrow">Custom quote</p>
+              <h2 className="display mt-4 text-3xl text-ink">Get a quote built for you</h2>
               <p className="mt-3 text-muted">
                 Tell us how many people and locations you have and which features you need. We&apos;ll get back to you
                 within one business day.
@@ -142,9 +137,9 @@ export default function PricingPage() {
                 </a>
               </div>
             </div>
-            <div className="surface rounded-3xl border bg-white p-8">
-              <p className="text-xs font-bold uppercase tracking-[0.15em] text-label">Free Bill Review</p>
-              <h2 className="mt-2 font-[family-name:var(--font-heading)] text-2xl font-bold text-ink">See what you&apos;re paying now</h2>
+            <div className="hover-lift rounded-[2rem] border bg-white p-8 sm:p-10">
+              <p className="eyebrow">Free Bill Review</p>
+              <h2 className="display mt-4 text-3xl text-ink">See what you&apos;re paying now</h2>
               <p className="mt-3 text-muted">
                 Send us your current phone bill. We&apos;ll go through your lines, numbers, features and charges and
                 show you how Lion Switch could serve your business.
@@ -154,9 +149,6 @@ export default function PricingPage() {
               </div>
             </div>
           </div>
-          <p className="mx-auto mt-8 max-w-3xl text-center text-sm text-muted">
-            Service terms, including term length, are set out in your service agreement.
-          </p>
         </Reveal>
       </Section>
     </>

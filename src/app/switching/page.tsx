@@ -1,5 +1,4 @@
 import type { Metadata } from "next";
-import Link from "next/link";
 import { pageMetadata } from "@/lib/metadata";
 import { Section, SectionHeading } from "@/components/ui/Section";
 import { Button } from "@/components/ui/Button";
@@ -15,12 +14,13 @@ export const metadata: Metadata = pageMetadata({
 });
 
 const STEPS = [
-  { title: "Talk to us", body: "On a free demo call we learn how your business uses the phone: your numbers, locations, users, call flows and must-haves." },
+  { title: "Discovery call", body: "On a free call we learn how your business uses the phone: your numbers, locations, users, pain points and goals." },
   { title: "Review your current setup", body: "Send us a recent phone bill and we'll review your lines, numbers and features so nothing gets missed." },
-  { title: "Plan your setup", body: "We map out your auto attendant, call routing, queues, voicemail and devices, and agree on a go-live plan with you." },
-  { title: "Set up phones and apps", body: "Desk phones arrive configured for your account (zero-touch provisioning), and your team gets the ConnectUC app for computers and cell phones." },
+  { title: "Custom call flow", body: "We design your auto attendant, call routing, queues and voicemail around your team, at no extra charge." },
+  { title: "Hands-on setup", body: "Desk phones arrive configured for your account, your team gets the ConnectUC app, and we test everything with you." },
   { title: "Port your numbers", body: "We move your existing numbers from your current provider to Lion Switch, so callers keep using the numbers they know." },
-  { title: "Go live and get trained", body: "The Lion Switch team walks your team through the new system and stays with you through go-live." },
+  { title: "Training and go-live", body: "We train your whole team and go live together. We do on-site training." },
+  { title: "Check-ins at 7, 30 and 90 days", body: "After launch we check in to fine-tune anything that needs it." },
 ];
 
 const PORT_NEEDS = [
@@ -45,28 +45,28 @@ export default function SwitchingPage() {
     <>
       <JsonLd data={breadcrumbSchema([{ name: "Home", url: SITE_URL }, { name: "How Switching Works", url: `${SITE_URL}/switching` }])} />
       <Section className="pb-0">
-        <SectionHeading as="h1" eyebrow="How switching works" title="Switching to Lion Switch, step by step" description="White-glove service means we handle the heavy lifting: setup, phones, number porting and training." />
+        <SectionHeading as="h1" eyebrow="How switching works" title="Switching to Lion Switch, step by step" description="We handle the heavy lifting: your call flow, phones, number porting and training." />
       </Section>
 
       <Section>
-        <ol className="mx-auto grid max-w-5xl grid-cols-1 gap-5 sm:grid-cols-2 lg:grid-cols-3">
+        <div role="list" className="mx-auto grid max-w-6xl grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-3">
           {STEPS.map((s, i) => (
-            <Reveal key={s.title} delayMs={(i % 3) * 70}>
-              <li className="hover-lift h-full rounded-2xl border border-line bg-white p-6">
-                <span className="grid h-9 w-9 place-items-center rounded-full bg-orange font-[family-name:var(--font-heading)] font-bold text-ink">{i + 1}</span>
-                <h2 className="mt-4 font-[family-name:var(--font-heading)] text-lg font-bold text-ink">{s.title}</h2>
-                <p className="mt-2 text-sm text-muted">{s.body}</p>
-              </li>
+            <Reveal key={s.title} delayMs={(i % 3) * 70} className={i === 0 ? "sm:col-span-2 lg:col-span-1" : i === STEPS.length - 1 ? "lg:col-span-3" : ""}>
+              <div role="listitem" className={`hover-lift h-full rounded-[2rem] border border-line p-7 ${i === 0 || i === STEPS.length - 1 ? "card-warm" : "bg-white"}`}>
+                <span className="grid h-11 w-11 place-items-center rounded-2xl bg-orange font-[family-name:var(--font-heading)] font-bold text-ink shadow-[0_10px_28px_-8px_rgba(245,138,11,0.75)]">{i + 1}</span>
+                <h2 className="mt-5 font-[family-name:var(--font-heading)] text-xl font-bold text-ink">{s.title}</h2>
+                <p className="mt-2 text-muted">{s.body}</p>
+              </div>
             </Reveal>
           ))}
-        </ol>
+        </div>
       </Section>
 
       <Section id="porting" className="bg-soft">
         <div className="mx-auto grid max-w-5xl items-start gap-10 md:grid-cols-2">
           <Reveal>
-            <p className="text-xs font-bold uppercase tracking-[0.15em] text-label">Number porting</p>
-            <h2 className="mt-2 font-[family-name:var(--font-heading)] text-3xl font-bold text-ink">Keep the numbers your customers know</h2>
+            <p className="eyebrow">Number porting</p>
+            <h2 className="display mt-4 text-4xl text-ink">Keep the numbers your customers know</h2>
             <p className="mt-4 text-muted">
               Porting moves your existing phone numbers from your current provider to Lion Switch. We submit the request,
               work with your old provider, and confirm the date your numbers move. Keep your old service active until we
@@ -78,7 +78,7 @@ export default function SwitchingPage() {
             </div>
           </Reveal>
           <Reveal delayMs={80}>
-            <div className="surface rounded-2xl border bg-white p-6">
+            <div className="surface rounded-[2rem] border bg-white p-7">
               <h3 className="font-[family-name:var(--font-heading)] text-lg font-bold text-ink">What we&apos;ll need from you</h3>
               <ul className="mt-4 space-y-3">
                 {PORT_NEEDS.map((n) => (
@@ -89,8 +89,7 @@ export default function SwitchingPage() {
                 ))}
               </ul>
               <p className="mt-4 text-xs text-muted">
-                Not sure where to find these? Send us your bill and we&apos;ll help. See our <Link href="/legal/911" className="text-label underline">911 Notice</Link> for
-                how emergency calling works on internet phone service.
+                Not sure where to find these? Send us your bill and we&apos;ll help.
               </p>
             </div>
           </Reveal>

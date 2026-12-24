@@ -75,15 +75,15 @@ export default function LiveDashboardPage() {
         })}
       />
 
-      <section className="relative overflow-hidden bg-ink text-on-dark">
+      <section className="hero-edge relative overflow-hidden bg-ink text-on-dark">
         <div aria-hidden="true" className="ambient-glow tech-grid pointer-events-none absolute inset-0" />
         <div className="relative mx-auto w-full max-w-7xl px-4 py-20 sm:px-6 sm:py-28 lg:px-8">
           <div className="mx-auto max-w-3xl text-center">
-            <p className="hero-in text-xs font-bold uppercase tracking-[0.2em] text-orange-3">
+            <p className="hero-in eyebrow">
               Live Dashboard
             </p>
             <h1
-              className="hero-in mt-4 font-[family-name:var(--font-heading)] text-4xl font-bold leading-tight sm:text-5xl"
+              className="hero-in display mt-5 text-5xl sm:text-6xl lg:text-7xl"
               style={{ animationDelay: "80ms" }}
             >
               See every call, live.
@@ -181,7 +181,7 @@ export default function LiveDashboardPage() {
           {["Offices", "Medical & dental practices", "Skilled nursing facilities", "Call centers"].map(
             (item, i) => (
               <Reveal key={item} delayMs={i * 70}>
-                <li className="hover-lift rounded-2xl border border-line bg-white px-4 py-5 text-sm font-semibold text-ink">
+                <li className="hover-lift rounded-[2rem] border border-line bg-white px-4 py-5 text-sm font-semibold text-ink">
                   {item}
                 </li>
               </Reveal>

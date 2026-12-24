@@ -42,7 +42,7 @@ export function localBusinessSchema() {
       postalCode: COMPANY.postalCode,
       addressCountry: COMPANY.addressCountry,
     },
-    // TODO(owner): confirm exact geo-coordinates for the Brooklyn office if
+    // Note: confirm exact geo-coordinates for the Brooklyn office if
     // you want a map pin baked into structured data.
     openingHoursSpecification: [
       {

@@ -25,12 +25,12 @@ export default function FeaturesPage() {
         ])}
       />
 
-      <section className="relative overflow-hidden bg-ink text-on-dark">
+      <section className="hero-edge relative overflow-hidden bg-ink text-on-dark">
         <div aria-hidden="true" className="ambient-glow tech-grid pointer-events-none absolute inset-0" />
         <Container className="relative py-16 text-center sm:py-20">
-          <p className="hero-in text-xs font-bold uppercase tracking-[0.2em] text-orange-3">Features</p>
+          <p className="hero-in eyebrow">Features</p>
           <h1
-            className="hero-in mx-auto mt-3 max-w-3xl font-[family-name:var(--font-heading)] text-4xl font-bold sm:text-5xl"
+            className="hero-in display mx-auto mt-5 max-w-4xl text-5xl sm:text-6xl lg:text-7xl"
             style={{ animationDelay: "60ms" }}
           >
             Everything your business needs to communicate

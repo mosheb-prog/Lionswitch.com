@@ -7,10 +7,9 @@ import { Logo } from "./Logo";
 import { Button } from "@/components/ui/Button";
 import { Container } from "@/components/ui/Container";
 import { COMPANY, LOGIN_SUPPORT_LINKS, SERVICES } from "@/lib/constants";
-import { INDUSTRIES } from "@/lib/industries";
 
 // Header: a slim utility strip (phone, Free Bill Review, Login & Support) above
-// a main bar with Solutions and Industries dropdowns, so the full desktop menu
+// a main bar with a Solutions dropdown, so the full desktop menu
 // fits from 1024px wide.
 
 type MenuLink = { label: string; href: string; note?: string; external?: boolean };
@@ -23,11 +22,6 @@ const SOLUTIONS_MORE: MenuLink[] = [
   { label: "Features", href: "/features" },
   { label: "Connect your AI (MCP)", href: "/mcp" },
   { label: "How switching works", href: "/switching" },
-];
-const INDUSTRY_LINKS: MenuLink[] = [
-  ...INDUSTRIES.map((i) => ({ label: i.name, href: `/industries/${i.slug}` })),
-  { label: "HIPAA for healthcare", href: "/hipaa" },
-  { label: "All industries", href: "/industries" },
 ];
 const SUPPORT_LINKS: MenuLink[] = [
   { label: "Support Center", href: "/support" },
@@ -125,7 +119,7 @@ function Dropdown({
       {open ? (
         <div
           role="menu"
-          className={`surface absolute top-full z-50 mt-2 rounded-2xl border bg-white p-2 ${width} ${align === "right" ? "right-0" : "left-0"}`}
+          className={`surface absolute top-full z-50 mt-2 rounded-[2rem] border bg-white p-2 ${width} ${align === "right" ? "right-0" : "left-0"}`}
         >
           {children(() => setOpen(false))}
         </div>
@@ -137,7 +131,7 @@ function Dropdown({
 function MobileGroup({ title, links, onPick }: { title: string; links: MenuLink[]; onPick: () => void }) {
   return (
     <div className="border-t border-line pt-3">
-      <p className="px-3 pb-1 text-xs font-bold uppercase tracking-wider text-muted">{title}</p>
+      <p className="px-3 pb-1 text-sm font-semibold text-muted">{title}</p>
       {links.map((l) =>
         l.external ? (
           <a key={l.href} href={l.href} target="_blank" rel="noopener noreferrer" onClick={onPick} className="block rounded-lg px-3 py-2.5 text-base text-ink hover:bg-soft">
@@ -191,9 +185,6 @@ export function Header() {
                 </div>
               )}
             </Dropdown>
-            <Dropdown label="Industries">
-              {(c) => INDUSTRY_LINKS.map((l) => <MenuItem key={l.href} link={l} onPick={c} />)}
-            </Dropdown>
             {SIMPLE.map((l) => (
               <Link
                 key={l.href}
@@ -243,7 +234,6 @@ export function Header() {
               ))}
             </div>
             <MobileGroup title="Solutions" links={[...SOLUTIONS, ...SOLUTIONS_MORE]} onPick={close} />
-            <MobileGroup title="Industries" links={INDUSTRY_LINKS} onPick={close} />
             <MobileGroup title="Login & Support" links={[{ label: "Free Bill Review", href: "/bill-review" }, ...SUPPORT_LINKS]} onPick={close} />
             <div className="border-t border-line pt-3">
               <a href={COMPANY.phoneHref} className="block rounded-lg px-3 py-2.5 text-base font-semibold font-[family-name:var(--font-heading)] text-ink hover:bg-soft">

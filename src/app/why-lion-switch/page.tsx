@@ -5,16 +5,14 @@ import { Button } from "@/components/ui/Button";
 import { Reveal } from "@/components/ui/Reveal";
 import { SignalNetwork } from "@/components/ui/SignalNetwork";
 import { StatsBar } from "@/components/home/StatsBar";
-import Image from "next/image";
-import { Todo } from "@/components/ui/Todo";
-import { TEAM_PHOTO } from "@/lib/pending";
+import { Onboarding } from "@/components/home/Onboarding";
 import { JsonLd, breadcrumbSchema } from "@/lib/schema";
 import { COMPANY, SITE_URL } from "@/lib/constants";
 
 export const metadata: Metadata = pageMetadata({
   title: "Why Lion Switch",
   description:
-    "The best service you'll ever get from a phone company: personal service from our Brooklyn team, carrier-class infrastructure, white-glove setup and flexible terms.",
+    "Family-run in Brooklyn: personal service, a financially backed 99.999% uptime SLA, custom call flows at no extra charge, on-site training and 24/6 live support.",
   path: "/why-lion-switch",
 });
 
@@ -22,10 +20,7 @@ const SERVICE = [
   {
     title: "A real team that knows you",
     body: "You get personal service from the Lion Switch team, not a call center reading a script or a ticket number in a queue.",
-  },
-  {
-    title: "We set everything up for you",
-    body: "The Lion Switch team handles migration, training and go-live. Desk phones arrive configured for your account.",
+    big: true,
   },
   {
     title: "Your numbers, moved for you",
@@ -33,7 +28,7 @@ const SERVICE = [
   },
   {
     title: "We handle the details",
-    body: "Send us your holiday dates, or just upload the schedule you already send out, and we set up your greetings. No portal to wrestle with.",
+    body: "Send us your holiday dates, or just upload the schedule you already send out, and we set up your greetings.",
   },
   {
     title: "See every call, live",
@@ -41,19 +36,10 @@ const SERVICE = [
   },
   {
     title: "Ready for what's next",
-    body: "Optional AI summaries after every call, and a read-only connection to the AI assistant you already use. The future is calling.",
+    body: "Optional AI summaries after every call, and a read-only connection to the AI assistant you already use.",
+    wide: true,
   },
 ];
-
-const COMPARE: [string, string, string][] = [
-  ["Who you talk to", "Personal service from the Lion Switch team", "A call center or a ticket queue"],
-  ["Getting set up", "Done for you by the Lion Switch team", "Mostly do-it-yourself"],
-  ["Keeping your numbers", "We handle the port with your old provider", "Often left to you to chase"],
-  ["Holiday greetings", "Send your dates or upload your schedule; we set it up", "Log in and configure it yourself"],
-  ["Seeing your calls", "A live dashboard built for business owners", "A portal built for technicians"],
-  ["AI", "Optional AI after every call, plus connect your own AI", "Another vendor to add on"],
-];
-
 
 export default function WhyLionSwitchPage() {
   return (
@@ -65,21 +51,17 @@ export default function WhyLionSwitchPage() {
         ])}
       />
 
-      <section className="signal-bg relative overflow-hidden bg-ink text-on-dark">
+      <section className="signal-bg hero-edge relative overflow-hidden bg-ink text-on-dark">
         <SignalNetwork />
         <div className="relative mx-auto w-full max-w-7xl px-4 py-20 text-center sm:px-6 sm:py-28 lg:px-8">
-          <p className="hero-in text-xs font-bold uppercase tracking-[0.2em] text-orange-3">Why Lion Switch</p>
-          <h1
-            className="hero-in mx-auto mt-4 max-w-4xl font-[family-name:var(--font-heading)] text-4xl font-bold leading-tight sm:text-5xl lg:text-6xl"
-            style={{ animationDelay: "80ms" }}
-          >
-            The best service you&apos;ll ever get from a <span className="sig-sheen">phone company.</span>
+          <p className="hero-in eyebrow">Why Lion Switch</p>
+          <h1 className="hero-in display mx-auto mt-5 max-w-5xl text-5xl sm:text-6xl lg:text-7xl" style={{ animationDelay: "80ms" }}>
+            Built in Brooklyn. <span className="sig-sheen">Powered by purpose.</span>
           </h1>
-          <p className="hero-in mx-auto mt-6 max-w-2xl text-lg text-on-dark-2" style={{ animationDelay: "160ms" }}>
-            White-glove service from our Brooklyn team, on carrier-class infrastructure. Because your business
-            deserves better than a call center.
+          <p className="hero-in mx-auto mt-6 max-w-2xl text-lg text-on-dark-2 sm:text-xl" style={{ animationDelay: "160ms" }}>
+            Enterprise power with personal service, because your business deserves better than a call center.
           </p>
-          <div className="hero-in mt-8 flex flex-wrap items-center justify-center gap-3" style={{ animationDelay: "240ms" }}>
+          <div className="hero-in mt-9 flex flex-wrap items-center justify-center gap-3" style={{ animationDelay: "240ms" }}>
             <Button href="/contact#demo" variant="primary">
               Schedule a Free Demo
             </Button>
@@ -90,41 +72,26 @@ export default function WhyLionSwitchPage() {
         </div>
       </section>
 
-      <StatsBar />
-
       <Section>
-        <Reveal className="mx-auto max-w-3xl space-y-5 text-lg leading-relaxed text-text">
-          <p>
-            {COMPANY.name} started the way a lot of good businesses start: with
-            frustration. A family-run Brooklyn company, tired of the
-            impersonal, ticket-number treatment that comes with the big
-            national carriers, decided to build the kind of phone company
-            they wished they could call.
-          </p>
-          <p>
-            Today the approach hasn&apos;t changed: real people, personal
-            service from the Lion Switch team, and white-glove service with
-            flexible terms and transparent pricing — not sales scripts and long
-            hold times.
-          </p>
-        </Reveal>
-        <Reveal delayMs={80} className="mx-auto mt-10 max-w-4xl">
-          {TEAM_PHOTO ? (
-            <Image
-              src={TEAM_PHOTO.src}
-              alt={TEAM_PHOTO.alt}
-              width={TEAM_PHOTO.width}
-              height={TEAM_PHOTO.height}
-              sizes="(min-width: 1024px) 896px, 100vw"
-              className="h-auto w-full rounded-3xl shadow-[0_30px_70px_-30px_rgba(19,24,32,0.5)]"
-            />
-          ) : (
-            <div className="grid aspect-[16/7] place-items-center rounded-3xl border-2 border-dashed border-soft-border bg-soft p-6 text-center">
-              <Todo>a real photo of the Lion Switch team or Brooklyn office</Todo>
-            </div>
-          )}
-        </Reveal>
+        <div className="mx-auto grid max-w-6xl items-center gap-10 lg:grid-cols-[1.1fr_1fr] lg:gap-16">
+          <Reveal>
+            <p className="eyebrow">Our story</p>
+            <h2 className="display mt-4 text-4xl text-ink sm:text-5xl">It started around a kitchen table.</h2>
+          </Reveal>
+          <Reveal delayMs={80} className="space-y-5 text-lg leading-relaxed text-text">
+            <p>
+              {COMPANY.name} started as a family conversation around a kitchen table in Brooklyn, NY. The idea was
+              simple: build the kind of phone company we would want to call.
+            </p>
+            <p>
+              Today we power more than 100,000 seats worldwide and serve businesses in all 50 states and
+              internationally. We are still family-run, and we still answer the phone.
+            </p>
+          </Reveal>
+        </div>
       </Section>
+
+      <StatsBar />
 
       <Section className="bg-soft">
         <Reveal>
@@ -134,53 +101,30 @@ export default function WhyLionSwitchPage() {
             description="We don't just sell you phone lines. We take care of them, and of you."
           />
         </Reveal>
-        <div className="mx-auto mt-12 grid max-w-6xl grid-cols-1 gap-5 sm:grid-cols-2 lg:grid-cols-3">
+        <div className="mx-auto mt-14 grid max-w-6xl grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-3">
           {SERVICE.map((item, i) => (
-            <Reveal key={item.title} delayMs={(i % 3) * 80}>
-              <div className="hover-lift h-full rounded-2xl border border-line bg-white p-6">
-                <span className="grid h-10 w-10 place-items-center rounded-xl bg-orange font-[family-name:var(--font-heading)] text-sm font-bold text-ink shadow-[0_8px_24px_-8px_rgba(245,138,11,0.7)]">
-                  {String(i + 1).padStart(2, "0")}
-                </span>
-                <h3 className="mt-4 font-[family-name:var(--font-heading)] text-lg font-bold text-ink">{item.title}</h3>
-                <p className="mt-2 text-sm leading-relaxed text-muted">{item.body}</p>
+            <Reveal key={item.title} delayMs={(i % 3) * 80} className={item.big ? "sm:col-span-2 lg:row-span-2" : "wide" in item ? "sm:col-span-2" : ""}>
+              <div className={`hover-lift flex h-full flex-col rounded-[2rem] border p-7 ${item.big ? "card-warm justify-end sm:p-10" : "bg-white"}`}>
+                <h3 className={`font-bold ${item.big ? "display text-3xl sm:text-[2.6rem]" : "text-xl"}`}>{item.title}</h3>
+                <p className={`mt-3 text-muted ${item.big ? "max-w-xl text-lg" : ""}`}>{item.body}</p>
               </div>
             </Reveal>
           ))}
         </div>
       </Section>
 
-      <Section>
-        <Reveal>
-          <SectionHeading eyebrow="The difference" title="Lion Switch vs. a typical big carrier" />
-        </Reveal>
-        <Reveal delayMs={60}>
-          <div className="surface mx-auto mt-10 max-w-5xl overflow-hidden rounded-3xl border bg-white">
-            <div className="grid grid-cols-2 bg-ink text-xs font-bold uppercase tracking-wider text-on-dark sm:grid-cols-[1fr_1.3fr_1.1fr] sm:text-sm">
-              <div className="hidden p-4 sm:block" />
-              <div className="flex items-center gap-2 bg-orange p-4 text-ink">Lion Switch</div>
-              <div className="p-4 text-on-dark-2">Typical big carrier</div>
-            </div>
-            {COMPARE.map(([row, us, them], i) => (
-              <div key={row} className={`grid grid-cols-2 text-sm sm:grid-cols-[1fr_1.3fr_1.1fr] ${i % 2 ? "bg-cream" : "bg-white"}`}>
-                <div className="col-span-2 px-4 pb-1 pt-4 font-[family-name:var(--font-heading)] font-semibold text-ink sm:col-span-1 sm:p-4">{row}</div>
-                <div className="flex items-start gap-2 bg-soft/70 p-4 font-semibold text-ink">
-                  <span aria-hidden="true" className="mt-0.5 text-orange">&#10003;</span>
-                  {us}
-                </div>
-                <div className="p-4 text-muted">{them}</div>
-              </div>
-            ))}
-          </div>
-        </Reveal>
-      </Section>
+      <Onboarding eyebrow="How we work" />
 
       <Section dark glow className="text-center">
         <Reveal>
-          <p className="text-xs font-bold uppercase tracking-[0.2em] text-orange-3">Our promise</p>
-          <h2 className="mx-auto mt-3 max-w-3xl font-[family-name:var(--font-heading)] text-3xl font-bold sm:text-4xl">
-            The best service you&apos;ve ever had from a phone company. If it isn&apos;t, tell us and we&apos;ll make it right.
+          <p className="eyebrow">Our promise</p>
+          <h2 className="display mx-auto mt-5 max-w-4xl text-4xl sm:text-5xl lg:text-6xl">
+            The best service you&apos;ve ever had from a phone company.
           </h2>
-          <div className="mt-8 flex flex-wrap items-center justify-center gap-4">
+          <p className="mx-auto mt-5 max-w-2xl text-lg text-on-dark-2">
+            If it isn&apos;t, tell us and we&apos;ll make it right.
+          </p>
+          <div className="mt-9 flex flex-wrap items-center justify-center gap-4">
             <Button href="/contact#demo" variant="primary">
               Schedule a Free Demo
             </Button>

@@ -74,7 +74,7 @@ export function McpPromptDemo() {
   return (
     <div className="mx-auto grid max-w-5xl gap-6 lg:grid-cols-[1fr_1.4fr]">
       <div>
-        <p className="text-xs font-bold uppercase tracking-[0.15em] text-label">Try a question</p>
+        <p className="eyebrow">Try a question</p>
         <div role="tablist" aria-label="Sample questions" className="mt-3 space-y-2">
           {PROMPTS.map((x, i) => (
             <button
@@ -93,7 +93,7 @@ export function McpPromptDemo() {
         </div>
       </div>
 
-      <div role="tabpanel" aria-live="polite" className="surface flex min-h-[320px] flex-col rounded-3xl border bg-white p-5 sm:p-6">
+      <div role="tabpanel" aria-live="polite" className="surface flex min-h-[320px] flex-col rounded-[2rem] border bg-white p-5 sm:p-6">
         <div className="flex items-center justify-between gap-2 border-b border-line pb-3">
           <span className="flex items-center gap-2 text-sm font-semibold text-ink">
             <span className="grid h-7 w-7 place-items-center rounded-lg bg-orange text-ink">
@@ -103,7 +103,7 @@ export function McpPromptDemo() {
             </span>
             Your AI assistant
           </span>
-          <span className="rounded-full bg-soft px-2.5 py-0.5 text-[10px] font-bold uppercase tracking-wider text-label">Sample data · read-only</span>
+          <span className="rounded-full bg-soft px-2.5 py-0.5 text-xs font-semibold text-label">Sample data · read-only</span>
         </div>
         <div className="mt-4 flex justify-end">
           <p className="max-w-[85%] rounded-2xl rounded-tr-sm bg-orange px-4 py-2.5 text-sm font-semibold text-ink">{p.q}</p>

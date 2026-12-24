@@ -12,11 +12,10 @@ const R = {
   contactCenter: { label: "Contact Center", href: "/services/contact-center", body: "Queues and ring groups up to omnichannel routing." },
   ai: { label: "AI & Analytics", href: "/services/ai-analytics", body: "Summaries and sentiment after every call ends." },
   messaging: { label: "Business Messaging", href: "/services/messaging", body: "SMS, MMS, shared inboxes and virtual fax." },
-  integrations: { label: "Integrations", href: "/services/integrations", body: "Salesforce, HubSpot, Teams, Zapier and an open API." },
+  integrations: { label: "Integrations", href: "/services/integrations", body: "50+ platforms, including Salesforce, HubSpot, Teams and Zapier." },
   dashboard: { label: "Live Dashboard", href: "/live-dashboard", body: "See every call live, with missed-call follow-ups." },
   mcp: { label: "Connect your AI (MCP)", href: "/mcp", body: "Ask any MCP-compatible AI about your calls, read-only." },
   switching: { label: "How Switching Works", href: "/switching", body: "Number porting and go-live, step by step." },
-  industries: { label: "Industries", href: "/industries", body: "Medical, dental, skilled nursing, law and real estate." },
 };
 
 const EXTRA: Record<string, Extra> = {
@@ -41,9 +40,9 @@ const EXTRA: Record<string, Extra> = {
     faq: [
       { question: "Can I keep my phone numbers?", answer: "Yes. Lion Switch handles number porting for you." },
       { question: "We already have a phone system in the office. Do we have to replace it?", answer: "Not necessarily. SIP trunking connects an on-premise PBX to the phone network through Lion Switch." },
-      { question: "How does 911 work?", answer: "E911 management routes emergency calls accurately for each device and location. Our 911 Notice explains how to keep each phone's address up to date." },
+      { question: "How does 911 work?", answer: "E911 management routes emergency calls accurately for each device and location. We help you keep each phone's address up to date." },
     ],
-    related: [R.ucaas, R.messaging, R.switching, R.contactCenter, R.dashboard, R.industries],
+    related: [R.ucaas, R.messaging, R.switching, R.contactCenter, R.dashboard],
   },
   ucaas: {
     whoFor: ["Hybrid and remote teams", "Teams on the road", "Offices using Microsoft Teams", "Growing businesses", "Anyone tired of juggling apps"],
@@ -68,7 +67,7 @@ const EXTRA: Record<string, Extra> = {
       { question: "Does it work with Microsoft Teams?", answer: "Yes. The Microsoft Teams connector lets you make and receive external calls right inside Teams." },
       { question: "Do customers see my cell number when I call from the app?", answer: "No. Calls from the ConnectUC app use your business number." },
     ],
-    related: [R.voice, R.messaging, R.mcp, R.integrations, R.switching, R.industries],
+    related: [R.voice, R.messaging, R.mcp, R.integrations, R.switching],
   },
   "contact-center": {
     whoFor: ["Customer service teams", "Sales and intake teams", "Front desks with heavy call volume", "Help desks", "Growing call centers"],
@@ -94,7 +93,7 @@ const EXTRA: Record<string, Extra> = {
       { question: "Can agents see the caller's record when a call comes in?", answer: "Yes, with CRM screen pop in the advanced contact center, the caller's CRM record opens as the call rings." },
       { question: "Can managers watch queues live?", answer: "Yes. Real-time dashboards show queues and agents, and the Lion Switch live dashboard shows calls waiting and missed calls." },
     ],
-    related: [R.dashboard, R.ai, R.integrations, R.voice, R.ucaas, R.industries],
+    related: [R.dashboard, R.ai, R.integrations, R.voice, R.ucaas],
   },
   "ai-analytics": {
     whoFor: ["Owners who can't listen to every call", "Sales and service managers", "Teams that follow up on calls", "Businesses using AI assistants", "Practices and offices with busy lines"],
@@ -118,7 +117,7 @@ const EXTRA: Record<string, Extra> = {
       { question: "Is AI included?", answer: "Transcription and the AI connection are optional add-ons." },
       { question: "Can the AI change our phone settings?", answer: "No. The AI connection is read-only. It can answer questions about your call data but can't change phone settings." },
     ],
-    related: [R.mcp, R.dashboard, R.contactCenter, R.integrations, R.voice, R.industries],
+    related: [R.mcp, R.dashboard, R.contactCenter, R.integrations, R.voice],
   },
   messaging: {
     whoFor: ["Teams that text customers", "Front desks and schedulers", "Sales teams", "Offices that still fax", "Businesses that need message records"],
@@ -134,7 +133,7 @@ const EXTRA: Record<string, Extra> = {
       { question: "Do we still need a fax machine?", answer: "No. Virtual fax lets you send and receive faxes without one." },
       { question: "What do we need to know before texting customers?", answer: "Texting customers requires their consent and honoring opt-out replies. Our Acceptable Use Policy explains your responsibilities, and we'll walk you through setup." },
     ],
-    related: [R.ucaas, R.voice, R.integrations, R.industries, R.switching, R.dashboard],
+    related: [R.ucaas, R.voice, R.integrations, R.switching, R.dashboard],
   },
   integrations: {
     whoFor: ["Salesforce and HubSpot users", "Microsoft Teams offices", "Teams using Zapier", "Developers", "Businesses with custom tools"],
@@ -145,11 +144,11 @@ const EXTRA: Record<string, Extra> = {
     ],
     features: ["Salesforce integration", "HubSpot integration", "Microsoft Teams", "Zapier", "CRM integrations", "Open REST API", "Voice API", "QoS Monitor"],
     faq: [
-      { question: "Which CRMs do you integrate with?", answer: "Lion Switch integrates with Salesforce and HubSpot, and connects to many other apps through Zapier." },
+      { question: "Which platforms do you integrate with?", answer: "Lion Switch works with 50+ platforms, including Salesforce, HubSpot and Microsoft Teams, and connects to many other apps through Zapier." },
       { question: "Can we build our own integration?", answer: "Yes. Lion Switch offers an open REST API and a Voice API." },
       { question: "Can we connect an AI assistant?", answer: "Yes. Any AI assistant that supports MCP can connect to your call data, read-only." },
     ],
-    related: [R.mcp, R.ucaas, R.contactCenter, R.ai, R.dashboard, R.industries],
+    related: [R.mcp, R.ucaas, R.contactCenter, R.ai, R.dashboard],
   },
 };
 

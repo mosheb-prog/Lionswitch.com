@@ -30,7 +30,7 @@ export default function BillReviewPage() {
         />
         <ol className="mx-auto mt-10 grid max-w-4xl grid-cols-1 gap-4 sm:grid-cols-3">
           {STEPS.map(([t, b], i) => (
-            <li key={t} className="surface rounded-2xl border bg-white p-5">
+            <li key={t} className="surface rounded-[2rem] border bg-white p-5">
               <span className="grid h-8 w-8 place-items-center rounded-full bg-orange font-[family-name:var(--font-heading)] text-sm font-bold text-ink">{i + 1}</span>
               <p className="mt-3 font-[family-name:var(--font-heading)] font-bold text-ink">{t}</p>
               <p className="mt-1 text-sm text-muted">{b}</p>

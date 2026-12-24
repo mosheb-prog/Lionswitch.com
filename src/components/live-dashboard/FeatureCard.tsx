@@ -14,7 +14,7 @@ export function FeatureCard({
 }) {
   return (
     <Reveal delayMs={delayMs} className="h-full">
-      <div className="hover-lift h-full rounded-2xl border border-line bg-white p-5">
+      <div className="hover-lift h-full rounded-[2rem] border border-line bg-white p-5">
         <div className="grid h-10 w-10 place-items-center rounded-xl bg-soft text-orange transition-transform group-hover:scale-110">
           {icon}
         </div>

@@ -10,7 +10,7 @@ export const inputCls =
 const labelCls = "mb-1.5 block text-sm font-medium text-text";
 
 export function Card({ children, className = "" }: { children: ReactNode; className?: string }) {
-  return <div className={`surface rounded-2xl border bg-white p-4 md:p-6 lg:p-7 ${className}`}>{children}</div>;
+  return <div className={`surface rounded-[2rem] border bg-white p-4 md:p-6 lg:p-7 ${className}`}>{children}</div>;
 }
 
 function Switch({ checked, onChange, label }: { checked: boolean; onChange: (v: boolean) => void; label: string }) {

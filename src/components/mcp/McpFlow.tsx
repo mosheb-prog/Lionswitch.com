@@ -26,7 +26,7 @@ const STEPS = [
 
 export function McpFlow() {
   return (
-    <div className="glass-card glow-orange mx-auto max-w-5xl rounded-3xl p-6 sm:p-8">
+    <div className="glass-card glow-orange mx-auto max-w-5xl rounded-[2rem] p-6 sm:p-8">
       <ol className="grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-4 lg:gap-0">
         {STEPS.map((step, i) => {
           const Icon = step.icon;
@@ -50,7 +50,7 @@ export function McpFlow() {
                 <Icon className="h-6 w-6" />
               </span>
               <div className="min-w-0 lg:mt-4">
-                <p className="text-[11px] font-bold uppercase tracking-[0.15em] text-orange-3">
+                <p className="text-sm font-semibold text-orange-3">
                   Step {i + 1}
                 </p>
                 <p className="mt-1 font-[family-name:var(--font-heading)] text-base font-bold text-on-dark">
@@ -64,7 +64,7 @@ export function McpFlow() {
       </ol>
 
       <div className="mt-8 rounded-2xl bg-white/[0.04] p-4 ring-1 ring-inset ring-white/10 sm:p-5">
-        <p className="text-xs font-bold uppercase tracking-[0.15em] text-on-dark-2">
+        <p className="text-sm font-semibold text-on-dark-2">
           Example question to your AI
         </p>
         <p className="mt-2 font-[family-name:var(--font-heading)] text-lg font-semibold text-on-dark">

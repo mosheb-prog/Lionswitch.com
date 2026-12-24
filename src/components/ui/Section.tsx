@@ -17,12 +17,14 @@ export function Section({
   glow?: boolean;
   containerClassName?: string;
 }) {
+  // Tinted sections (dark, soft or cream) are rounded panels with a little space around them.
+  const tinted = dark || /\bbg-(soft|ink|cream)\b/.test(className);
   return (
     <section
       id={id}
-      className={`relative scroll-mt-28 overflow-hidden py-16 sm:py-20 lg:py-24 ${
+      className={`relative scroll-mt-28 overflow-hidden py-16 sm:py-24 lg:py-28 ${
         dark ? "bg-ink text-on-dark" : ""
-      } ${className}`}
+      } ${tinted ? "panel my-3 sm:my-4" : ""} ${className}`}
     >
       {glow ? (
         <div aria-hidden="true" className="ambient-glow tech-grid absolute inset-0" />
@@ -49,25 +51,17 @@ export function SectionHeading({
   as?: "h1" | "h2";
 }) {
   return (
-    <div className={`max-w-3xl ${center ? "mx-auto text-center" : ""}`}>
-      {eyebrow ? (
-        <p
-          className={`text-xs font-bold uppercase tracking-[0.15em] ${
-            dark ? "text-orange-3" : "text-label"
-          }`}
-        >
-          {eyebrow}
-        </p>
-      ) : null}
+    <div className={`max-w-4xl ${center ? "mx-auto text-center" : ""}`}>
+      {eyebrow ? <p className={`eyebrow ${dark ? "eyebrow-dark" : ""}`}>{eyebrow}</p> : null}
       <Heading
-        className={`mt-2 font-[family-name:var(--font-heading)] text-3xl font-bold sm:text-4xl ${
+        className={`display mt-4 text-4xl sm:text-5xl lg:text-[3.6rem] ${
           dark ? "text-on-dark" : "text-ink"
         }`}
       >
         {title}
       </Heading>
       {description ? (
-        <p className={`mt-4 text-lg ${dark ? "text-on-dark-2" : "text-muted"}`}>
+        <p className={`mt-5 text-lg sm:text-xl ${dark ? "text-on-dark-2" : "text-muted"}`}>
           {description}
         </p>
       ) : null}

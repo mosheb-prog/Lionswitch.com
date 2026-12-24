@@ -218,14 +218,6 @@ export function ContactForm() {
           <Link href="/privacy-policy" className="text-label underline">
             Privacy Policy
           </Link>
-          ,{" "}
-          <Link href="/terms" className="text-label underline">
-            Terms of Service
-          </Link>{" "}
-          and{" "}
-          <Link href="/legal/text-messages" className="text-label underline">
-            Text Message Terms
-          </Link>
           .
         </span>
       </label>

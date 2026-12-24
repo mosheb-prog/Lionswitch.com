@@ -7,7 +7,6 @@ import { MapEmbed } from "@/components/contact/MapEmbed";
 import { CalendlyEmbed } from "@/components/contact/CalendlyEmbed";
 import { JsonLd, breadcrumbSchema } from "@/lib/schema";
 import { COMPANY, SITE_URL } from "@/lib/constants";
-import { SupportLine } from "@/components/ui/SupportLine";
 
 export const metadata: Metadata = pageMetadata({
   title: "Contact Us",
@@ -87,7 +86,7 @@ export default function ContactPage() {
                 <div>
                   <dt className="font-semibold text-ink">Live support for customers</dt>
                   <dd>
-                    <SupportLine />
+                    {COMPANY.supportLineGeneral}
                   </dd>
                 </div>
               </dl>

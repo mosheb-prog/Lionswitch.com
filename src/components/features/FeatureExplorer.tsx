@@ -123,14 +123,14 @@ function CategoryPanel({
     >
       {/* Re-keyed on activation so the entrance animation replays on every switch. */}
       <div key={active ? "on" : "off"}>
-        <div className="journey-card-in surface relative overflow-hidden rounded-3xl border bg-ink p-6 text-on-dark sm:p-8">
+        <div className="journey-card-in surface relative overflow-hidden rounded-[2rem] border bg-ink p-6 text-on-dark sm:p-8">
           <div aria-hidden="true" className="ambient-glow tech-grid absolute inset-0 opacity-80" />
           <div className="relative flex flex-col gap-5 sm:flex-row sm:items-start">
             <span className="grid h-14 w-14 shrink-0 place-items-center rounded-2xl bg-orange text-ink shadow-[0_10px_30px_-8px_rgba(245,138,11,0.7)]">
               <Icon className="h-7 w-7" />
             </span>
             <div className="min-w-0 flex-1">
-              <p className="text-xs font-bold uppercase tracking-[0.15em] text-orange-3">
+              <p className="eyebrow">
                 {String(index + 1).padStart(2, "0")} / {String(FEATURE_CATEGORIES.length).padStart(2, "0")}
               </p>
               <h2 className="mt-1 font-[family-name:var(--font-heading)] text-2xl font-bold sm:text-3xl">
@@ -194,7 +194,7 @@ function CategoryPanel({
           {visible.map((f, i) => (
             <li
               key={f.name}
-              className="journey-card-in hover-lift group relative flex flex-col rounded-2xl border bg-white p-5"
+              className="journey-card-in hover-lift group relative flex flex-col rounded-[2rem] border bg-white p-5"
               style={{ animationDelay: `${80 + i * 55}ms` }}
             >
               <div className="flex items-start gap-3">
@@ -205,7 +205,7 @@ function CategoryPanel({
                   {f.name}
                 </h3>
                 {f.addOn ? (
-                  <span className="shrink-0 rounded-full bg-soft px-2 py-0.5 text-[11px] font-bold uppercase tracking-wide text-label ring-1 ring-inset ring-soft-border">
+                  <span className="shrink-0 rounded-full bg-soft px-2 py-0.5 text-xs font-semibold text-label ring-1 ring-inset ring-soft-border">
                     Add-on
                   </span>
                 ) : null}
@@ -296,7 +296,7 @@ export function FeatureExplorer() {
 
       <div className="grid gap-8 lg:grid-cols-[260px_1fr] lg:gap-10">
         <div className="min-w-0 lg:sticky lg:top-32 lg:self-start">
-          <p className="hidden text-xs font-bold uppercase tracking-[0.15em] text-label lg:block">
+          <p className="eyebrow hidden lg:inline-flex">
             Browse by category
           </p>
           <div

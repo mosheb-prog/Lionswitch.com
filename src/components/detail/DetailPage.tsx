@@ -16,7 +16,7 @@ export type DetailContent = {
   features: string[];
   faq: { question: string; answer: string }[];
   related: { label: string; href: string; body: string }[];
-  /** Optional badge under the hero text, e.g. HIPAA/BAA linking to /hipaa. */
+  /** Optional badge under the hero text, e.g. a short note with a link. */
   badge?: { label: string; href: string };
   /** Optional "The problem → How Lion Switch fixes it" pairs. */
   problems?: { problem: string; fix: string }[];
@@ -39,12 +39,12 @@ export function DetailPage({ content }: { content: DetailContent }) {
   const c = content;
   return (
     <>
-      <section className="relative overflow-hidden bg-ink text-on-dark">
+      <section className="hero-edge relative overflow-hidden bg-ink text-on-dark">
         <div aria-hidden="true" className="ambient-glow tech-grid pointer-events-none absolute inset-0" />
         <div className="relative mx-auto w-full max-w-7xl px-4 py-16 sm:px-6 sm:py-20 lg:px-8">
           <div className="mx-auto max-w-3xl text-center">
-            <p className="hero-in text-xs font-bold uppercase tracking-[0.2em] text-orange-3">{c.eyebrow}</p>
-            <h1 className="hero-in mt-3 font-[family-name:var(--font-heading)] text-4xl font-bold leading-tight sm:text-5xl" style={{ animationDelay: "60ms" }}>
+            <p className="hero-in eyebrow">{c.eyebrow}</p>
+            <h1 className="hero-in display mt-5 text-5xl sm:text-6xl lg:text-[4.2rem]" style={{ animationDelay: "60ms" }}>
               {c.title}
             </h1>
             <p className="hero-in mt-5 text-lg text-on-dark-2" style={{ animationDelay: "120ms" }}>
@@ -98,12 +98,12 @@ export function DetailPage({ content }: { content: DetailContent }) {
               <Reveal key={p.problem} delayMs={i * 70}>
                 <div className="grid overflow-hidden rounded-2xl border border-line bg-white md:grid-cols-[1fr_auto_1fr]">
                   <div className="p-5">
-                    <p className="text-xs font-bold uppercase tracking-wider text-muted">The problem</p>
+                    <p className="text-sm font-semibold text-muted">The problem</p>
                     <p className="mt-1 text-text">{p.problem}</p>
                   </div>
                   <div aria-hidden="true" className="hidden items-center px-2 text-2xl text-orange md:flex">&rarr;</div>
                   <div className="border-t border-line bg-soft p-5 md:border-l md:border-t-0">
-                    <p className="text-xs font-bold uppercase tracking-wider text-label">How Lion Switch fixes it</p>
+                    <p className="text-sm font-semibold text-label">How Lion Switch fixes it</p>
                     <p className="mt-1 font-semibold text-ink">{p.fix}</p>
                   </div>
                 </div>
@@ -120,7 +120,7 @@ export function DetailPage({ content }: { content: DetailContent }) {
         <div className={`mx-auto mt-12 grid grid-cols-1 gap-5 ${c.benefits.length === 4 ? "max-w-6xl md:grid-cols-2 lg:grid-cols-4" : "max-w-5xl md:grid-cols-3"}`}>
           {c.benefits.map((b, i) => (
             <Reveal key={b.title} delayMs={i * 80}>
-              <div className="hover-lift h-full rounded-2xl border border-line bg-white p-6">
+              <div className="hover-lift h-full rounded-[2rem] border border-line bg-white p-6">
                 <h3 className="font-[family-name:var(--font-heading)] text-lg font-bold text-ink">{b.title}</h3>
                 <p className="mt-2 text-sm text-muted">{b.body}</p>
               </div>
@@ -137,7 +137,7 @@ export function DetailPage({ content }: { content: DetailContent }) {
           <Reveal delayMs={60}>
             <div className="mx-auto mt-10 max-w-4xl">
               <div className="mx-auto w-fit rounded-2xl bg-ink px-6 py-4 text-center text-on-dark shadow-[0_14px_32px_-14px_rgba(19,24,32,0.7)]">
-                <p className="text-xs font-bold uppercase tracking-wider text-orange-3">Caller hears</p>
+                <p className="text-sm font-semibold text-orange-3">Caller hears</p>
                 <p className="mt-1 font-[family-name:var(--font-heading)] font-semibold">&ldquo;Thank you for calling. Please choose from the following options.&rdquo;</p>
               </div>
               <div aria-hidden="true" className="mx-auto h-6 w-px bg-orange/50" />
@@ -197,7 +197,7 @@ export function DetailPage({ content }: { content: DetailContent }) {
         <div className="mx-auto mt-10 grid max-w-5xl grid-cols-1 gap-5 sm:grid-cols-2 lg:grid-cols-3">
           {c.related.map((r, i) => (
             <Reveal key={r.href} delayMs={i * 60}>
-              <Link href={r.href} className="hover-lift group flex h-full flex-col rounded-2xl border border-line bg-white p-5">
+              <Link href={r.href} className="hover-lift group flex h-full flex-col rounded-[2rem] border border-line bg-white p-5">
                 <span className="font-[family-name:var(--font-heading)] text-base font-bold text-ink">{r.label}</span>
                 <span className="mt-1 flex-1 text-sm text-muted">{r.body}</span>
                 <span className="mt-3 text-sm font-semibold text-label">

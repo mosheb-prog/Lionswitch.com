@@ -4,24 +4,20 @@ import { HeroJourney } from "@/components/home/HeroJourney";
 import { PhoneShowcase } from "@/components/home/PhoneShowcase";
 import { SignalNetwork } from "@/components/ui/SignalNetwork";
 import { COMPANY } from "@/lib/constants";
-import { FOUNDED_YEAR } from "@/lib/pending";
-import { Todo } from "@/components/ui/Todo";
 
 export function Hero() {
   return (
-    <section className="signal-bg relative overflow-hidden bg-ink text-on-dark">
+    <section className="signal-bg hero-edge relative overflow-hidden bg-ink text-on-dark">
       <SignalNetwork />
       <Container className="relative py-16 sm:py-24">
         <div className="grid items-center gap-12 lg:grid-cols-[1.15fr_1fr] lg:gap-12">
           <div className="text-center lg:text-left">
-            <p className="hero-in text-xs font-bold uppercase tracking-[0.2em] text-orange-3">
-              Brooklyn, NY &middot; Family-Run Since {FOUNDED_YEAR ?? <Todo>founding year</Todo>}
-            </p>
+            <p className="hero-in eyebrow">Family-run in Brooklyn, NY</p>
             <h1 className="hero-in mx-auto mt-4 max-w-2xl lg:mx-0" style={{ animationDelay: "80ms" }}>
               <span className="block font-[family-name:var(--font-heading)] text-base font-semibold text-on-dark-2 sm:text-lg">
                 {COMPANY.name}: {COMPANY.tagline}
               </span>
-              <span className="mt-2 block font-[family-name:var(--font-heading)] text-5xl font-bold leading-[1.05] text-on-dark sm:text-6xl xl:text-7xl">
+              <span className="display mt-3 block text-[3.4rem] text-on-dark sm:text-7xl xl:text-[5.6rem]">
                 The future is{" "}
                 <span className="sig-sheen">calling.</span>
               </span>

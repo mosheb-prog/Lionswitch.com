@@ -1,35 +1,46 @@
 import { Container } from "@/components/ui/Container";
 import { Reveal } from "@/components/ui/Reveal";
-import { Todo } from "@/components/ui/Todo";
-import { SUPPORT_COVERAGE } from "@/lib/pending";
+import { STATS } from "@/lib/constants";
 
-const ITEMS = [
-  { value: "99.999%", label: "Uptime SLA" },
-  { value: "100,000+", label: "Business users trust the platform" },
-  { value: "24/6", label: SUPPORT_COVERAGE ?? null },
-];
-
+// Mixed-size proof cards: the uptime SLA is the big one.
 export function StatsBar() {
   return (
-    <div className="border-y border-line bg-soft">
+    <div className="py-14 sm:py-20">
       <Container>
-        <dl className="grid grid-cols-1 gap-6 py-10 sm:grid-cols-3 sm:gap-8">
-          {ITEMS.map((item, i) => (
-            <Reveal key={item.value} delayMs={i * 90} className="text-center">
-              <dt className="sr-only">{item.label ?? "Live support"}</dt>
-              <dd className="font-[family-name:var(--font-heading)] text-3xl font-bold tabular-nums text-ink [text-shadow:0_0_24px_rgba(245,138,11,0.25)] sm:text-4xl">
-                {item.value}
-              </dd>
-              <p className="mt-1 text-xs font-bold uppercase tracking-wider text-muted">
-                {item.label ?? (
-                  <>
-                    Live support <Todo>exact coverage, e.g. &ldquo;around the clock, Sunday–Friday&rdquo;</Todo>
-                  </>
-                )}
-              </p>
-            </Reveal>
-          ))}
-        </dl>
+        <h2 className="sr-only">Lion Switch at a glance</h2>
+        <div className="grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-4 lg:grid-rows-2">
+          <Reveal className="sm:col-span-2 lg:row-span-2">
+            <div className="glow-hover relative flex h-full flex-col justify-between overflow-hidden rounded-[2rem] border border-white/10 bg-ink p-8 text-on-dark sm:p-10">
+              <div aria-hidden="true" className="ambient-glow absolute inset-0 opacity-80" />
+              <p className="eyebrow relative self-start">Reliability</p>
+              <div className="relative mt-10">
+                <p className="display text-7xl tabular-nums text-on-dark sm:text-8xl">
+                  99.999<span className="text-orange-3">%</span>
+                </p>
+                <p className="mt-3 font-[family-name:var(--font-heading)] text-xl font-semibold">Uptime SLA</p>
+                <p className="mt-2 max-w-md text-on-dark-2">{STATS.uptimeDetail}</p>
+              </div>
+            </div>
+          </Reveal>
+          <Reveal delayMs={80} className="sm:col-span-2">
+            <div className="hover-lift card-warm flex h-full flex-col justify-center rounded-[2rem] border p-8">
+              <p className="display text-5xl tabular-nums text-ink sm:text-6xl">100k+</p>
+              <p className="mt-2 text-lg text-muted">Seats worldwide</p>
+            </div>
+          </Reveal>
+          <Reveal delayMs={140}>
+            <div className="hover-lift flex h-full flex-col justify-center rounded-[2rem] border bg-white p-7">
+              <p className="display text-4xl text-ink">All 50</p>
+              <p className="mt-2 text-muted">States, and internationally</p>
+            </div>
+          </Reveal>
+          <Reveal delayMs={200}>
+            <div className="hover-lift flex h-full flex-col justify-center rounded-[2rem] border bg-white p-7">
+              <p className="display text-4xl text-ink">24/6</p>
+              <p className="mt-2 text-muted">Live support from real people</p>
+            </div>
+          </Reveal>
+        </div>
       </Container>
     </div>
   );

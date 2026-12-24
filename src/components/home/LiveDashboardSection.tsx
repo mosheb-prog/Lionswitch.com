@@ -9,8 +9,8 @@ export function LiveDashboardSection() {
     <Section className="bg-soft">
       <div className="mx-auto grid max-w-6xl items-center gap-10 lg:grid-cols-[1fr_1.25fr]">
         <Reveal>
-          <p className="text-xs font-bold uppercase tracking-[0.15em] text-label">Live Dashboard</p>
-          <h2 className="mt-2 font-[family-name:var(--font-heading)] text-3xl font-bold text-ink sm:text-4xl">See every call, live.</h2>
+          <p className="eyebrow">Live Dashboard</p>
+          <h2 className="display mt-4 text-4xl text-ink sm:text-5xl lg:text-6xl">See every call, live.</h2>
           <p className="mt-4 text-muted">
             A live call dashboard with reporting, built for Lion Switch customers: calls in progress, queues, who&apos;s
             available, missed calls that need a callback, and how the day is going, in one place instead of a
@@ -27,7 +27,7 @@ export function LiveDashboardSection() {
             width={1200}
             height={684}
             sizes="(min-width: 1024px) 640px, 100vw"
-            className="h-auto w-full rounded-2xl shadow-[0_30px_70px_-30px_rgba(19,24,32,0.55)] ring-1 ring-black/5"
+            className="h-auto w-full rounded-[1.5rem] shadow-[0_30px_70px_-30px_rgba(19,24,32,0.55)] ring-1 ring-black/5"
           />
           <p className="mt-2 text-center text-xs text-muted">Sample data</p>
         </Reveal>

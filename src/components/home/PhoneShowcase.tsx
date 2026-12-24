@@ -6,11 +6,11 @@ import Image from "next/image";
 
 export function PhoneShowcase() {
   return (
-    <div className="glass-card relative mx-auto grid max-w-5xl items-center gap-8 overflow-hidden rounded-3xl p-6 sm:p-10 md:grid-cols-[1fr_auto] md:gap-10">
+    <div className="glass-card glow-hover relative mx-auto grid max-w-5xl items-center gap-8 overflow-hidden rounded-[2rem] p-6 sm:p-10 md:grid-cols-[1fr_auto] md:gap-10">
       <div aria-hidden="true" className="pointer-events-none absolute -right-24 -top-24 h-72 w-72 rounded-full bg-orange/20 blur-3xl" />
       <div className="relative text-center md:text-left">
-        <p className="text-xs font-bold uppercase tracking-[0.15em] text-orange-3">Desk phones</p>
-        <h2 className="mt-2 font-[family-name:var(--font-heading)] text-2xl font-bold sm:text-3xl">
+        <p className="eyebrow">Desk phones</p>
+        <h2 className="display mt-4 text-3xl sm:text-4xl">
           Yealink T85W, set up for you
         </h2>
         <p className="mt-3 max-w-md text-on-dark-2 md:max-w-sm">

@@ -109,7 +109,7 @@ export function CallPreferencesForm() {
 
   if (status === "success") {
     return (
-      <div role="status" aria-live="polite" className="surface journey-card-in rounded-2xl border bg-white p-8 text-center">
+      <div role="status" aria-live="polite" className="surface journey-card-in rounded-[2rem] border bg-white p-8 text-center">
         <div className="mx-auto grid h-16 w-16 place-items-center rounded-full bg-orange text-ink">
           <svg viewBox="0 0 20 20" fill="none" className="h-8 w-8" aria-hidden="true">
             <path d="m5 10.5 3 3 7-7" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" />
@@ -130,7 +130,7 @@ export function CallPreferencesForm() {
     }`;
 
   return (
-    <form onSubmit={onSubmit} noValidate aria-label="Call Preferences" className="surface space-y-6 rounded-2xl border bg-white p-5 md:p-8">
+    <form onSubmit={onSubmit} noValidate aria-label="Call Preferences" className="surface space-y-6 rounded-[2rem] border bg-white p-5 md:p-8">
       {error ? (
         <div role="alert" className="rounded-xl border border-red-200 bg-red-50 p-4 text-sm text-red-700">
           {error}

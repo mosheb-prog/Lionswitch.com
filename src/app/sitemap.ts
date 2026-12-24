@@ -1,6 +1,5 @@
 import type { MetadataRoute } from "next";
 import { SERVICES, SITE_URL } from "@/lib/constants";
-import { INDUSTRIES } from "@/lib/industries";
 
 export default function sitemap(): MetadataRoute.Sitemap {
   const staticRoutes: MetadataRoute.Sitemap = [
@@ -11,8 +10,6 @@ export default function sitemap(): MetadataRoute.Sitemap {
     { url: `${SITE_URL}/mcp`, changeFrequency: "monthly", priority: 0.8 },
     { url: `${SITE_URL}/live-dashboard`, changeFrequency: "monthly", priority: 0.8 },
     { url: `${SITE_URL}/contact`, changeFrequency: "monthly", priority: 0.8 },
-    { url: `${SITE_URL}/industries`, changeFrequency: "monthly", priority: 0.8 },
-    { url: `${SITE_URL}/hipaa`, changeFrequency: "monthly", priority: 0.8 },
     { url: `${SITE_URL}/pricing`, changeFrequency: "monthly", priority: 0.8 },
     { url: `${SITE_URL}/switching`, changeFrequency: "monthly", priority: 0.7 },
     { url: `${SITE_URL}/bill-review`, changeFrequency: "monthly", priority: 0.7 },
@@ -28,11 +25,5 @@ export default function sitemap(): MetadataRoute.Sitemap {
     priority: 0.7,
   }));
 
-  const industryRoutes: MetadataRoute.Sitemap = INDUSTRIES.map((i) => ({
-    url: `${SITE_URL}/industries/${i.slug}`,
-    changeFrequency: "monthly",
-    priority: 0.7,
-  }));
-
-  return [...staticRoutes, ...serviceRoutes, ...industryRoutes];
+  return [...staticRoutes, ...serviceRoutes];
 }

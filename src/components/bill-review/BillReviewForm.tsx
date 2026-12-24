@@ -54,7 +54,7 @@ export function BillReviewForm() {
 
   if (status === "success") {
     return (
-      <div role="status" className="surface rounded-2xl border bg-white p-8 text-center">
+      <div role="status" className="surface rounded-[2rem] border bg-white p-8 text-center">
         <h2 className="font-[family-name:var(--font-heading)] text-2xl font-bold text-ink">Thanks, we&apos;ve got it.</h2>
         <p className="mx-auto mt-3 max-w-md text-muted">
           A member of the Lion Switch team will review what you sent and get back to you within one business day.
@@ -77,7 +77,7 @@ export function BillReviewForm() {
         inputId="bill-upload"
       />
 
-      <div className="surface space-y-5 rounded-2xl border bg-white p-6 md:p-7">
+      <div className="surface space-y-5 rounded-[2rem] border bg-white p-6 md:p-7">
         <div className="grid grid-cols-1 gap-5 sm:grid-cols-2">
           <div>
             <label htmlFor="br-first" className={label}>First Name*</label>

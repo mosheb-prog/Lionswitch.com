@@ -24,11 +24,8 @@ export default function CallPreferencesPage() {
             <span aria-hidden="true">›</span>
             <span className="font-medium text-ink">Call Preferences</span>
           </nav>
-          <p className="hero-in inline-flex items-center gap-1.5 rounded-full border border-soft-border bg-soft px-3 py-1 text-xs font-semibold text-label">
-            <span aria-hidden="true">●</span>
-            Brooklyn, NY · Enterprise Cloud Communications
-          </p>
-          <h1 className="hero-in mt-4 max-w-2xl font-[family-name:var(--font-heading)] text-4xl font-bold sm:text-5xl" style={{ animationDelay: "60ms" }}>
+          <p className="hero-in eyebrow">Call preferences</p>
+          <h1 className="hero-in display mt-5 max-w-3xl text-5xl sm:text-6xl" style={{ animationDelay: "60ms" }}>
             Tell us how you want your calls to work
           </h1>
           <p className="hero-in mt-4 max-w-2xl text-muted" style={{ animationDelay: "120ms" }}>

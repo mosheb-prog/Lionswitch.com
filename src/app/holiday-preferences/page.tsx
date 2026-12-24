@@ -32,12 +32,9 @@ export default function HolidayPreferencesPage() {
             <span aria-hidden="true">›</span>
             <span className="font-medium text-ink">Holiday Preferences</span>
           </nav>
-          <p className="hero-in inline-flex items-center gap-1.5 rounded-full border border-soft-border bg-soft px-3 py-1 text-xs font-semibold text-label">
-            <span aria-hidden="true">●</span>
-            Auto Attendant · Holiday Setup
-          </p>
+          <p className="hero-in eyebrow">Auto attendant · Holiday setup</p>
           <h1
-            className="hero-in mt-4 max-w-2xl font-[family-name:var(--font-heading)] text-4xl font-bold sm:text-5xl"
+            className="hero-in display mt-5 max-w-3xl text-5xl sm:text-6xl"
             style={{ animationDelay: "60ms" }}
           >
             Holiday Auto Attendant Setup

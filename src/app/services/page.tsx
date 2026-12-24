@@ -49,7 +49,7 @@ export default function ServicesPage() {
             <Reveal key={service.slug} delayMs={(i % 3) * 80}>
               <Link
                 href={`/services/${service.slug}`}
-                className="hover-lift group block h-full rounded-3xl border border-line bg-white p-6"
+                className="hover-lift group block h-full rounded-[2rem] border border-line bg-white p-6"
               >
                 <h2 className="font-[family-name:var(--font-heading)] text-lg font-bold text-ink group-hover:text-label">
                   {service.title}

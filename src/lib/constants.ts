@@ -31,9 +31,6 @@ export const COMPANY = {
     { days: "Friday", time: "9:00 AM – 1:00 PM" },
     { days: "Saturday – Sunday", time: "Closed" },
   ],
-  // Support wording used everywhere on the site (stats bar, About, Support
-  // page). Owner to confirm; the conflicting "24/7 emergency" line from the
-  // old site is not shown until confirmed.
   supportLineGeneral: "24/6 live support",
   tagline: "Enterprise Cloud Communications",
   taglineLong:
@@ -43,13 +40,25 @@ export const COMPANY = {
   connectUcUrl: "https://www.connectuc.io",
 } as const;
 
+// Facts from the original lionswitch.com. Every page quotes these, so they stay the same everywhere.
 export const STATS = {
   uptime: "99.999% uptime SLA",
+  uptimeDetail: "Financially backed, with redundant data centers and instant failover.",
   seats: "100k+ seats worldwide",
-  // No integration count is shown: the old site's "50+" and "250+" figures
-  // conflict. Add one here only once the owner confirms the right number.
+  reach: "Serving all 50 states and internationally",
   support: COMPANY.supportLineGeneral,
+  integrations: "50+ platforms",
+  story: "Family-run in Brooklyn. Lion Switch started around a kitchen table.",
 } as const;
+
+// How every customer is onboarded (from the original site's "How We Work").
+export const ONBOARDING: { title: string; body: string }[] = [
+  { title: "Discovery call", body: "We learn how your business uses the phone today: your numbers, people, pain points and goals." },
+  { title: "Custom call flow", body: "We design your call flow around your team, at no extra charge." },
+  { title: "Hands-on setup", body: "We configure and test everything with you, from phones and apps to your numbers, and go live together." },
+  { title: "Training", body: "We train your whole team, from admins to everyday users. We do on-site training." },
+  { title: "Check-ins at 7, 30 and 90 days", body: "We check in after launch to fine-tune anything that needs it." },
+];
 
 export type NavLink = {
   label: string;
@@ -58,7 +67,6 @@ export type NavLink = {
 
 export const MAIN_NAV: NavLink[] = [
   { label: "Services", href: "/services" },
-  { label: "Industries", href: "/industries" },
   { label: "Features", href: "/features" },
   { label: "Live Dashboard", href: "/live-dashboard" },
   { label: "Why Lion Switch", href: "/why-lion-switch" },
@@ -157,9 +165,9 @@ export const SERVICES: Service[] = [
   {
     slug: "integrations",
     title: "Integrations",
-    shortDescription: "Salesforce, HubSpot, Microsoft Teams, Zapier and more.",
+    shortDescription: "50+ platforms, including Salesforce, HubSpot, Microsoft Teams and Zapier.",
     description:
-      "Connect Lion Switch to the tools you already run your business on, or build your own connection with our open REST API.",
+      "Lion Switch works with 50+ platforms. Connect it to the tools you already run your business on, or build your own connection with our open REST API.",
     bullets: [
       "Salesforce, HubSpot integrations",
       "Microsoft Teams, Zapier",
@@ -191,13 +199,4 @@ export const FOOTER_COMPANY_LINKS: NavLink[] = [
   { label: "Support", href: "/support" },
   { label: "Holiday Preferences", href: "/holiday-preferences" },
   { label: "Call Preferences", href: "/call-preferences" },
-];
-
-export const FOOTER_INDUSTRY_LINKS: NavLink[] = [
-  { label: "Medical", href: "/industries/medical" },
-  { label: "Dental", href: "/industries/dental" },
-  { label: "Skilled Nursing & LTC", href: "/industries/skilled-nursing" },
-  { label: "Law Firms", href: "/industries/law" },
-  { label: "Real Estate", href: "/industries/real-estate" },
-  { label: "HIPAA for Healthcare", href: "/hipaa" },
 ];
